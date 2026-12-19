@@ -9,8 +9,10 @@ Personalized illustrated gift books. Initial market: Ukraine.
 - Use feature branches and Conventional Commits. Keep `main` and GitHub Pages stable.
 - Update the active plan/status and documentation after meaningful changes.
 - v0.5 is Foundation & Migration; auth, AI, payments, uploads and PDF are future scope.
-- The owner must approve the desktop/mobile design before the complete landing UI is implemented.
+- Owner approved a temporary minimal editorial landing on 2026-12-20. No further design approval is needed for v0.5; final premium redesign is deferred.
 - Do not merge or switch production hosting during this sprint.
+- Use the existing Vercel `yours-in-story/yours-in-story-dev` and Supabase `uqdrvwcthcksoplqmdji` (Free, eu-central-1). Do not recreate projects, upgrade plans or deploy Production.
+- Keep PR #1 Draft. GitHub Actions billing lock is handled by the owner; keep CI enabled and validate locally.
 
 ## Engineering
 
@@ -20,6 +22,12 @@ Personalized illustrated gift books. Initial market: Ukraine.
 - Store requests and consent atomically; enforce idempotency in PostgreSQL.
 - Photos remain local object URLs; never serialize their contents or filenames.
 - Keep privileged credentials server-only. Deny browser access to request tables.
+- Public clients use NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Never substitute the public key for SUPABASE_SECRET_KEY.
+- Supabase automatic table grants are disabled. Every migration must explicitly grant the server role and enforce RLS; no guest read/write policies on request/consent tables.
+- Keep REQUESTS_ENABLED=false until hosted development migrations, grants and access checks pass.
+- Preserve existing local environment values before pulls; .env.local and .vercel must stay ignored. Never log credential values.
+- Do not inspect .env.local contents. Prefer runtime configuration via `vercel env run` for checks; the owner enters any missing secret directly in their environment.
+- Before hosted schema/settings/function changes, show the exact change and wait for owner approval. Do not run db pull/repair/push or config push implicitly.
 - Never commit secrets or customer data; never log request payloads.
 - Use synthetic data in tests and Preview. No paid services without owner agreement.
 - Run lint, typecheck, unit/integration tests, build and browser tests before PR.

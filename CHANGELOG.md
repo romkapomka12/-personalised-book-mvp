@@ -6,9 +6,12 @@
 - SQL: requests/consents transaction, idempotency, persistent rate limit, denied browser access.
 - Server-side Formspree adapter with independent delivery state.
 - Local React photo preview, privacy page and legacy URL redirect.
-- Desktop/mobile design proposal awaiting owner approval.
+- Owner-approved minimal temporary landing; premium redesign deferred.
+- Public Supabase browser/SSR clients, typed migration interfaces and safe environment validation.
+- Explicit server grants, restrictive browser deny policies and server-only permission audit.
+- Supabase CLI 3.7.0, local TOML configuration, Vercel link to existing Next.js/Node 24 project.
 - Vitest/PostgreSQL/Playwright checks and GitHub Actions.
-- Real Supabase/Vercel setup and Preview verification pending.
+- Hosted schema verification, runtime server key and Preview end-to-end test remain pending; no hosted schema/config changes applied by this work segment.
 
 ## 0.4.0 — Baseline confirmed 2026-12-19
 

@@ -94,3 +94,15 @@ test('privacy URL redirects, Preview is noindex, and layout does not overflow', 
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('temporary landing has the agreed sections and no unconfirmed prices', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Історія, у якій ваша дитина — головний герой');
+  await expect(page.getByRole('heading', { name: 'Від знайомства до вашої історії' })).toBeVisible();
+  await expect(page.locator('.steps-grid article')).toHaveCount(3);
+  await expect(page.getByRole('figure')).toBeVisible();
+  expect(await page.locator('main').innerText()).not.toMatch(/\$\d|USD|відгуків|клієнтів/);
+  await page.getByRole('link', { name: 'Подати заявку' }).first().click();
+  await expect(page).toHaveURL(/#request$/);
+  await expect(page.getByLabel('Ваш email')).toBeInViewport();
+});

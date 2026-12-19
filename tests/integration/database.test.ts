@@ -1,5 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { syntheticRequest } from '../fixtures';
@@ -16,11 +16,22 @@ async function save(key = randomUUID(), rateKey = rate(), print = fingerprint, i
 }
 beforeAll(async () => {
   await db.exec('create role anon; create role authenticated; create role service_role bypassrls;');
-  await db.exec(await readFile(new URL('../../supabase/migrations/202612190001_requests.sql', import.meta.url), 'utf8'));
+  const directory = new URL('../../supabase/migrations/', import.meta.url);
+  for (const file of (await readdir(directory)).filter((name) => name.endsWith('.sql')).sort()) {
+    await db.exec(await readFile(new URL(file, directory), 'utf8'));
+  }
 }, 60_000);
 afterAll(async () => { await db.close(); });
 
 describe('PostgreSQL request contract', () => {
+  it('verifies explicit grants, browser deny policies and all RPC privileges', async () => {
+    await db.exec('set role service_role');
+    try {
+      const result = await db.query<{ audit: Record<string, boolean> }>('select public.verify_request_security() as audit');
+      expect(Object.keys(result.rows[0].audit)).toHaveLength(8);
+      expect(Object.values(result.rows[0].audit).every((value) => value === true)).toBe(true);
+    } finally { await db.exec('reset role'); }
+  });
   it('persists one request with one versioned consent', async () => {
     const saved = await save();
     const rows = await db.query('select r.child_name, c.policy_version from public.requests r join public.consents c on c.request_id=r.id where r.id=$1', [saved.request_id]);

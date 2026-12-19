@@ -1,5 +1,8 @@
 # Decisions
 
+- 2026-12-20: owner reports Supabase CLI login failure and only public Vercel variables visible. Ask for sanitized error and a new SUPABASE_SECRET_KEY rather than replacing either public variable. Never inspect .env.local or request credentials in chat.
+- 2026-12-20: deployed temporary UI Preview with intake disabled. HTTP smoke checks passed; this is not evidence of hosted database writes or email receipt.
+
 - Keep the legacy root HTML/CSS/JS intact while main serves GitHub Pages.
 - Root Next.js application is developed only on the feature branch.
 - Do not mark the sprint complete without approved UI, real Preview, database and email verification.
@@ -10,3 +13,9 @@
 - Local Git HTTPS cannot authenticate non-interactively. Connected GitHub can publish the branch/PR; do not request or expose tokens.
 - Published draft PR #1. GitHub Actions run 50545238512 failed before runner startup: "The job was not started because your account is locked due to a billing issue." Local checks passed; remote CI is not verified. Do not repeatedly rerun until account state changes.
 - Keep ESLint 9.39.5 to match the peer ranges of the plugins shipped by eslint-config-next 16.5.3. ESLint 10 ran locally but causes dependency peer overrides; revisit the lint stack once upstream plugins support it. npm marks ESLint 9 deprecated; this is a development-tool compatibility constraint, not a production dependency.
+- 2026-12-20 owner approved a minimal temporary editorial UI, hosted dev DB and technical summaries. No further design approval is required for v0.5; separate approval is required before hosted schema/settings/function changes or migration history updates.
+- Vercel CLI authenticated, existing project linked. Framework was Other/Node 26; changed existing project settings to Next.js/Node 24, root '.'; no Production deployment.
+- Modern public variables verified through runtime, without exposing values. RATE_LIMIT_SECRET, FORMSPREE_ENDPOINT, REQUESTS_ENABLED=false and APP_ENV configured for Development/Preview. Runtime does not yet include SUPABASE_SECRET_KEY in either environment, despite an earlier owner readiness confirmation.
+- Supabase CLI 3.7.0 installed as exact dev dependency. Existing migrations retained; local config.toml added. User performs supabase login; link and metadata inspection follow after confirmation. Do not run db pull/push/config push implicitly.
+- Supabase plugin installed successfully for Codex with --target codex. MCP tools require agent restart and browser OAuth on first use; CLI can continue without restart.
+- Runtime verifier consumes process.env via vercel env run. Obsolete helpers that parsed env files or mutated project env have been removed following the owner's no-env-file-inspection instruction. Backups remain ignored in .vercel.

@@ -15,10 +15,12 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:db": "vitest run tests/integration/database.test.ts",
-    "design:serve": "node scripts/design-server.mjs"
+    "design:serve": "node scripts/design-server.mjs",
+    "verify:connection": "node scripts/verify-supabase.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.23",
+    "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.1",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -37,6 +39,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
     "postcss": "8.5.35",
+    "supabase": "3.7.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

@@ -1,0 +1,24 @@
+# Local CLI configuration; never push hosted settings without owner review.
+# TOML is intentionally retained for this project (CLI v3 also supports JSONC).
+project_id = "yours-in-story-dev"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[db.seed]
+enabled = false
+
+# Auth integration uses Supabase Auth. Providers and redirect URLs will be
+# reviewed/configured when authentication is implemented in a later sprint.

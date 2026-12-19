@@ -148,3 +148,9 @@ test-results/
 .vercel/
 .tools/
 *.local
+
+# Supabase CLI connection metadata (may contain local connection details)
+supabase/.temp/
+supabase/.branches/
+.vercel
+.env*

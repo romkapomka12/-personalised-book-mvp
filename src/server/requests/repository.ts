@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { POLICY_VERSION, type BookRequest } from '@/lib/requests/schema';
 import { RequestError, type RequestRepository } from './types';
+import type { Database } from '@/lib/supabase/database.types';
 
 const savedSchema = z.object({
   request_id: z.string().uuid(), created: z.boolean(),
@@ -9,7 +10,7 @@ const savedSchema = z.object({
 });
 
 export function createRepository(url: string, secret: string): RequestRepository {
-  const db = createClient(url, secret, {
+  const db = createClient<Database>(url, secret, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(10_000) }) },
   });
