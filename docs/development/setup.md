@@ -27,6 +27,10 @@
 
 Node встановлено у `%LOCALAPPDATA%/YoursInStory/runtime/`, системний Node не видаляється. `. ./scripts/use-node.ps1` підключає runtime для поточного термінала. На новому комп’ютері встановити версію із `.nvmrc`. VS Code містить задачі запуску й перевірок.
 
+Гілку та PR опубліковано через підключений GitHub. Для звичайного `git push` із цього комп’ютера власнику ще потрібно авторизувати GitHub у VS Code/Git Credential Manager. Токени в конфігурацію репозиторію не додавати. Тег `v0.4` поки локальний; після налаштування авторизації його можна опублікувати командою `git push origin v0.4`.
+
 CI не отримує серверні ключі; база перевіряється через PGlite, email — через імітації. Provider-тести виконуються окремо із синтетичними даними.
+
+Поточний зовнішній блокер: GitHub Actions не запускає runner через блокування акаунта з питання білінгу. Власник має розв’язати це в GitHub; після зміни стану перезапустити workflow. Не вважати червону перевірку результатом запуску тестів.
 
 Довідка: [Next.js](https://nextjs.org/docs/app/getting-started/installation), [Vercel environments](https://vercel.com/docs/deployments/environments), [request headers](https://vercel.com/docs/headers/request-headers), [Supabase functions](https://supabase.com/docs/guides/database/functions).
