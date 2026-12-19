@@ -1,70 +1,58 @@
-# Personalised Book MVP
+# Yours in Story
 
-A learning-focused MVP for creating personalised children’s books where each child becomes the main character of their own story.
+Персоналізовані ілюстровані дитячі книги. Поточний спринт: **v0.5 — Foundation & Migration**.
 
-## Project idea
+## Стан
 
-This project is a small website prototype for a future personalised book service. The first version focuses on a simple children’s book flow:
+- **v0.4:** статичний StoryHero на GitHub Pages; Formspree + Google Sheets. Власник підтвердив наскрізну доставку. Збережений тег `v0.4`.
+- **v0.5, у розробці:** Next.js, TypeScript strict, Tailwind, React Hook Form, Zod; API та міграції Supabase для текстових заявок без входу.
+- Дизайн повного лендінгу очікує погодження. Наразі Next.js показує робочу основу форми та приватність.
+- Supabase/Vercel потребують створення акаунтів власником; реальний Preview і доставка з нової версії ще не підтверджені.
+- `main` і опублікований GitHub Pages не перемикаємо. Гілка: `feat/nextjs-foundation`.
 
-1. A parent enters the child’s name, age and interests.
-2. The parent chooses a story theme.
-3. The website shows a simple preview of the future book request.
+## Запуск
 
-Later, the project can grow into a real product with AI-generated text, AI-assisted illustrations, PDF generation, online payments and printed book delivery.
+Потрібен Node **24.24.0** (LTS-гілка 24) та npm. Версії залежностей зафіксовані у lockfile.
 
-## Current MVP scope
+На цьому Windows-комп’ютері Node встановлено окремо від системної v21:
 
-The v0.3 version includes:
+```powershell
+. ./scripts/use-node.ps1
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
 
-- one landing page;
-- basic responsive layout;
-- personalisation form;
-- local photo preview in the browser;
-- parent email and consent fields;
-- accessible loading, success, warning and error states;
-- local photo validation and preview without uploading the file;
-- verified Formspree email submission with human-readable request values;
-- safe request preview without injecting user input as HTML;
-- basic SEO files: `robots.txt` and `sitemap.xml`;
-- a published privacy policy with a dedicated data-contact email.
+Сайт: http://localhost:3000. Без налаштованої бази форма повідомляє про недоступність приймання заявок; локального «успішного» збереження немає. В інших середовищах установіть версію з `.nvmrc` своїм менеджером Node.
 
-## Tech stack
+## Макет для погодження
 
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
-- Formspree for MVP email delivery
-- Google Sheets and Google Apps Script for v0.4 request tracking
+- [Адаптивний HTML](docs/design/mockup.html)
+- [Комп’ютер](docs/design/desktop.png)
+- [Телефон](docs/design/mobile.png)
 
-## Current project status
+`npm run design:serve` відкриває макет на http://127.0.0.1:4173. Це окремий прототип; його поля не надсилають дані.
 
-v0.3 is complete. The active milestone is v0.4 structured request tracking.
+## Перевірки
 
-The `Заявки` sheet and request schema are ready. A validated Google Apps Script receiver has been prepared in `integrations/google-apps-script/`. It still needs to be deployed from the spreadsheet owner's Google account before the website can use it.
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
 
-## Planned next steps
+Vitest запускає SQL-міграцію на вбудованому PostgreSQL (PGlite) та перевіряє API й логіку доставки. Playwright перевіряє production build на комп’ютері й мобільному viewport. Усі дані синтетичні, email у тестах замінено імітацією провайдера. Це не замінює фінальної перевірки на Supabase/Vercel.
 
-- Deploy the Apps Script receiver and obtain its production `/exec` URL.
-- Connect the website to both Formspree email delivery and Google Sheet storage.
-- Test one request end to end.
-- Test the manual request workflow through completion.
-- Add Google Search Console and Google Analytics later.
+## Документація
 
-## Long-term ideas
+- [Архітектура та API](docs/architecture/overview.md)
+- [База даних](docs/architecture/database.md)
+- [Підключення середовищ](docs/development/setup.md)
+- [Приватність та робота із заявками](docs/security/privacy.md)
+- [Продукт і roadmap](docs/product/roadmap.md)
+- [Поточний статус](workbench/nextjs-foundation/session-status.md)
 
-The first product direction is a personalised children’s book. Later, the same platform could support family stories, couple stories, wedding stories and personal life stories.
-
-Future fulfilment can support a digital PDF or a printed book. Production status and delivery status will be tracked separately. Nova Poshta and Ukrposhta API integrations are planned only after the manual print-and-ship workflow is validated.
-
-## v0.3 email delivery
-
-The owner-controlled Formspree endpoint is connected to the website.
-
-Email delivery was verified end to end on 2026-09-16. Submissions reach Formspree and the owner's email with human-readable language and theme values.
-
-A privacy policy covers parent and child data, Formspree processing, local-only photo handling, retention, and deletion requests. The public data-contact email is `yoursinstory.books@gmail.com`.
-
-The Formspree endpoint is not a secret. API keys, passwords and customer data must never be committed.
-
-For privacy, v0.3 sends only text fields. The child photo is intentionally excluded and remains local in the browser.
+Фото та його назва не входять до запитів. Ключі, паролі й реальні заявки не можна комітити.

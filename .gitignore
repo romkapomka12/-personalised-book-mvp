@@ -141,3 +141,10 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Browser validation and local hosting
+playwright-report/
+test-results/
+.vercel/
+.tools/
+*.local

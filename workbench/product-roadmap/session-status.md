@@ -2,7 +2,7 @@
 
 - Workstream: product-roadmap
 - Status: IN_PROGRESS
-- Last Updated: 2026-09-22
+- Last Updated: 2026-12-19
 
 ## Progress
 
@@ -15,9 +15,10 @@
 - Verified: Public health endpoint responds successfully.
 - Verified: Direct text-only POST requests create correctly structured rows in `Заявки`.
 - Verified: Synthetic rows `REQ-20260922-004530-D6D035` and `REQ-20260922-004601-1CE758` were created.
-- In progress: Final end-to-end test through the published website.
+- Completed: Owner confirmed the final website submission appeared in both email and Google Sheets on 2026-12-19; baseline tagged v0.4.
+- In progress: v0.5 Foundation & Migration, tracked in workbench/nextjs-foundation/.
 - Blockers: none.
 
 ## NEXT STEP
 
-Submit one new test request from the published website and verify that the same request appears both in the Formspree email and as a new non-system row in the `Заявки` sheet.
+Continue from workbench/nextjs-foundation/session-status.md.

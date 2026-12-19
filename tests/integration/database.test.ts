@@ -1,0 +1,84 @@
+import { PGlite } from '@electric-sql/pglite';
+import { readFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { syntheticRequest } from '../fixtures';
+
+// Runs the actual migration on embedded PostgreSQL, without a hosted account.
+const db = new PGlite();
+const fingerprint = 'a'.repeat(64);
+const rate = () => randomUUID().replaceAll('-', '').repeat(2);
+async function save(key = randomUUID(), rateKey = rate(), print = fingerprint, input = syntheticRequest) {
+  const result = await db.query<{ saved: { request_id: string; created: boolean; notification_status: string } }>(
+    'select public.save_book_request($1::jsonb, $2::uuid, $3, $4, $5) as saved',
+    [JSON.stringify(input), key, print, rateKey, '2026-12-19']);
+  return result.rows[0].saved;
+}
+beforeAll(async () => {
+  await db.exec('create role anon; create role authenticated; create role service_role bypassrls;');
+  await db.exec(await readFile(new URL('../../supabase/migrations/202612190001_requests.sql', import.meta.url), 'utf8'));
+}, 60_000);
+afterAll(async () => { await db.close(); });
+
+describe('PostgreSQL request contract', () => {
+  it('persists one request with one versioned consent', async () => {
+    const saved = await save();
+    const rows = await db.query('select r.child_name, c.policy_version from public.requests r join public.consents c on c.request_id=r.id where r.id=$1', [saved.request_id]);
+    expect(rows.rows).toEqual([{ child_name: syntheticRequest.childName, policy_version: '2026-12-19' }]);
+  });
+  it('replays with the same ID and rejects changed data', async () => {
+    const key = randomUUID(); const first = await save(key);
+    expect(await save(key)).toMatchObject({ request_id: first.request_id, created: false });
+    await expect(save(key, rate(), 'b'.repeat(64))).rejects.toThrow('IDEMPOTENCY_CONFLICT');
+  });
+  it('serializes repeated requests into one row and one consent', async () => {
+    const key = randomUUID();
+    const responses = await Promise.all(Array.from({ length: 8 }, () => save(key)));
+    expect(new Set(responses.map((r) => r.request_id)).size).toBe(1);
+    expect(responses.filter((r) => r.created)).toHaveLength(1);
+  });
+  it('rolls back the entire operation when a consent insert fails', async () => {
+    await db.exec("create function public.test_reject_consent() returns trigger language plpgsql as $$ begin raise exception 'TEST_ROLLBACK'; end $$; create trigger test_reject before insert on public.consents for each row execute function public.test_reject_consent();");
+    const key = randomUUID();
+    try { await expect(save(key)).rejects.toThrow('TEST_ROLLBACK'); }
+    finally { await db.exec('drop trigger test_reject on public.consents; drop function public.test_reject_consent();'); }
+    expect((await db.query('select id from public.requests where idempotency_key=$1', [key])).rows).toHaveLength(0);
+  });
+  it('limits new operations across clients and allows exact retries', async () => {
+    const rateKey = rate(); const firstKey = randomUUID(); await save(firstKey, rateKey);
+    for (let i = 0; i < 4; i++) await save(randomUUID(), rateKey);
+    await expect(save(randomUUID(), rateKey)).rejects.toThrow('RATE_LIMIT');
+    expect(await save(firstKey, rateKey)).toMatchObject({ created: false });
+    await db.query("update public.request_rate_limits set window_started_at=now()-interval '16 minutes' where rate_key=$1", [rateKey]);
+    expect(await save(randomUUID(), rateKey)).toMatchObject({ created: true });
+  });
+  it('claims a notification only once', async () => {
+    const saved = await save();
+    const claims = await Promise.all(Array.from({ length: 5 }, () => db.query<{ claimed: boolean }>('select public.claim_request_notification($1) as claimed', [saved.request_id])));
+    expect(claims.filter((r) => r.rows[0].claimed)).toHaveLength(1);
+  });
+  it('deleting a request removes the consent', async () => {
+    const saved = await save();
+    await db.query('delete from public.requests where id=$1', [saved.request_id]);
+    expect((await db.query('select id from public.consents where request_id=$1', [saved.request_id])).rows).toHaveLength(0);
+  });
+  it('database constraints reject invalid age and roll back the rate counter', async () => {
+    const rateKey = rate();
+    await expect(save(randomUUID(), rateKey, fingerprint, { ...syntheticRequest, childAge: 9 })).rejects.toThrow();
+    expect((await db.query('select rate_key from public.request_rate_limits where rate_key=$1', [rateKey])).rows).toHaveLength(0);
+  });
+  it.each(['anon', 'authenticated'])('denies %s direct reads, writes and RPC calls', async (role) => {
+    await db.exec(`set role ${role}`);
+    try {
+      await expect(db.query('select * from public.requests')).rejects.toThrow('permission denied');
+      await expect(db.query('select * from public.consents')).rejects.toThrow('permission denied');
+      await expect(save()).rejects.toThrow('permission denied');
+      await expect(db.query("insert into public.requests (email) values ('synthetic@example.com')")).rejects.toThrow('permission denied');
+    } finally { await db.exec('reset role'); }
+  });
+  it('allows the service role to perform the transactional write', async () => {
+    await db.exec('set role service_role');
+    try { expect(await save()).toMatchObject({ created: true }); }
+    finally { await db.exec('reset role'); }
+  });
+});
