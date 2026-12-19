@@ -24,6 +24,38 @@ beforeAll(async () => {
 afterAll(async () => { await db.close(); });
 
 describe('PostgreSQL request contract', () => {
+  it('revokes browser execution of the optional auto-RLS function while preserving its trigger', async () => {
+    await db.exec(`
+      create function public.rls_auto_enable() returns event_trigger
+      language plpgsql security definer set search_path = '' as $$
+      declare command record;
+      begin
+        for command in select * from pg_catalog.pg_event_trigger_ddl_commands() loop
+          if command.command_tag = 'CREATE TABLE' and command.schema_name = 'public' then
+            execute format('alter table %s enable row level security', command.object_identity);
+          end if;
+        end loop;
+      end; $$;
+      create event trigger test_auto_rls on ddl_command_end when tag in ('CREATE TABLE')
+      execute function public.rls_auto_enable();
+    `);
+    try {
+      const definition = () => db.query("select pg_get_functiondef('public.rls_auto_enable()'::regprocedure) as definition");
+      const before = await definition();
+      await db.exec(await readFile(new URL('../../supabase/migrations/20261219231519_restrict_auto_rls_execute.sql', import.meta.url), 'utf8'));
+      expect((await definition()).rows).toEqual(before.rows);
+      expect((await db.query(`select
+        has_function_privilege('anon','public.rls_auto_enable()','EXECUTE') as anon_execute,
+        has_function_privilege('authenticated','public.rls_auto_enable()','EXECUTE') as authenticated_execute,
+        has_function_privilege(current_user,'public.rls_auto_enable()','EXECUTE') as owner_execute
+      `)).rows).toEqual([{ anon_execute: false, authenticated_execute: false, owner_execute: true }]);
+      await db.exec('create table public.test_auto_rls_table (id integer)');
+      expect((await db.query("select relrowsecurity from pg_catalog.pg_class where oid='public.test_auto_rls_table'::regclass")).rows)
+        .toEqual([{ relrowsecurity: true }]);
+    } finally {
+      await db.exec('drop event trigger test_auto_rls; drop function public.rls_auto_enable(); drop table if exists public.test_auto_rls_table;');
+    }
+  });
   it('verifies explicit grants, browser deny policies and all RPC privileges', async () => {
     await db.exec('set role service_role');
     try {

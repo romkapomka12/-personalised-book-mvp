@@ -37,7 +37,11 @@ npx vercel@latest env run --environment preview --scope yours-in-story -- npm ru
 
 Перевірено 2026-12-20: після окремого погодження власника застосовано обидві міграції через CLI (`db push --remote=uqdrvwcthcksoplqmdji --skip-vault --dry-run --yes`, потім та сама команда без dry-run). Історія local/remote збігається. Development/Preview runtime-перевірки проходять: усі 8 значень аудиту `true`, публічний доступ до таблиць заборонений. Приймання заявок залишається вимкненим; запис заявки/email ще не перевірено.
 
-Security Advisor окремо повідомляє два WARN щодо раніше створеної `public.rls_auto_enable()` (SECURITY DEFINER, тип event_trigger): право EXECUTE є в anon/authenticated. Підготовлено `supabase/proposals/restrict_auto_rls_execute.sql`; це лише пропозиція, не застосована міграція. Потрібне окреме погодження. Поточні 8 перевірок стосуються таблиць/функцій заявок і не означають відсутності всіх попереджень проєкту.
+Окреме виправлення `20261219231519_restrict_auto_rls_execute.sql` погоджено й застосовано після dry-run 2026-12-20. EXECUTE на `public.rls_auto_enable()` відкликано у PUBLIC/anon/authenticated; власник postgres має EXECUTE, event trigger залишається активним. Security Advisor повертає порожній список WARN/ERROR. Локальний PostgreSQL-тест перевіряє також автоматичне ввімкнення RLS після відкликання прав.
+
+CLI створив UTC-версію `20261219231519`, яка сортується перед раніше застосованою 12-значною `202612200002`. Тому використано `--include-all --skip-vault`; dry-run підтвердив рівно один новий файл. Історія всіх трьох міграцій local/remote збігається, старі застосовані файли не перейменовувалися.
+
+Власник явно відклав hosted Preview-тест заявки/email. До нового дозволу не вмикати intake й не створювати тестові заявки; `REQUESTS_ENABLED=false` у Development/Preview. Локальні автоматичні тести зі штучними адаптерами не звертаються до hosted intake.
 
 1. У [SQL Editor dev-проєкту](https://supabase.com/dashboard/project/uqdrvwcthcksoplqmdji/sql/new) перевірити `select to_regclass('public.requests'), to_regprocedure('public.verify_request_security()');`. Не читати реальні заявки.
 2. Якщо база порожня — підготувати показ обох міграцій `supabase/migrations/202612190001_requests.sql` і `202612200002_access_boundary.sql`, отримати окреме погодження, потім dry-run і застосування. Якщо таблиці вже є — спочатку звірити схему та історію, не запускати CREATE TABLE повторно й не видаляти дані.

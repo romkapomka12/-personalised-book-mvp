@@ -1,6 +1,6 @@
 # Changelog
 
-- 2026-12-20: applied both owner-approved foundation migrations to hosted dev after dry-run; migration history matches and all eight request-security checks pass in Development/Preview. Intake remains disabled. Prepared an unapplied proposal for pre-existing auto-RLS function EXECUTE warnings.
+- 2026-12-20: applied both owner-approved foundation migrations and the separately approved auto-RLS EXECUTE fix to hosted dev after dry-runs. Migration history matches; all eight request-security checks pass in Development/Preview and Security Advisor has no WARN/ERROR. Intake remains disabled; owner deferred the hosted request/email test.
 
 ## 0.5.0 — Unreleased
 
@@ -13,7 +13,7 @@
 - Explicit server grants, restrictive browser deny policies and server-only permission audit.
 - Supabase CLI 3.7.0, local TOML configuration, Vercel link to existing Next.js/Node 24 project.
 - Vitest/PostgreSQL/Playwright checks and GitHub Actions.
-- Hosted schema verification, runtime server key and Preview end-to-end test remain pending; no hosted schema/config changes applied by this work segment.
+- Hosted schema, runtime server key and access checks verified. Preview end-to-end request/email test remains deferred by owner; Production is not activated.
 
 ## 0.4.0 — Baseline confirmed 2026-12-19
 

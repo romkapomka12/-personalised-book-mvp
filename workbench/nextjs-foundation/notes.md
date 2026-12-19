@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-20: owner approved only the auto-RLS privilege fix and explicitly deferred the hosted synthetic Preview test. Generated migration with CLI (UTC version 20261219231519); because it sorts before legacy 12-digit 202612200002, used --include-all after dry-run confirmed only this file. Applied with --skip-vault. Do not rename applied versions. Advisor WARN/ERROR now empty, original event trigger enabled/attached, owner execution retained and browser execution denied. Removed superseded proposal. New local PostgreSQL test proves automatic RLS still works; 75 Vitest tests pass. No hosted test records/emails and no intake activation.
+
 - 2026-12-20: owner approved both migrations; CLI login was found working, linked existing project, preflight/dry-run matched exact scope, then applied both with --skip-vault. Runtime security checks now pass in Development/Preview (8/8) and public table access is denied. CLI labels the main database branch "production"; this is the explicitly approved yours-in-story-dev project ref, not a Vercel Production deployment.
 - 2026-12-20: security advisor found pre-existing public.rls_auto_enable() SECURITY DEFINER EXECUTE grants to anon/authenticated. Confirmed metadata only; no exploit tests or changes to that function. Prepared a separate proposal, not an active migration, pending approval. Intake stays disabled and no test data/email was created under the two-migration approval.
 
