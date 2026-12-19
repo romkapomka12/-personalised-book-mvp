@@ -33,13 +33,26 @@ try {
     report.publicTableAccess[table] = [401, 403].includes(status) ? 'denied' : status === 404 ? 'not_exposed_or_missing' : `not_verified_http_${status}`;
   }
   if (env.SUPABASE_SECRET_KEY) {
+    const serverHealth = await fetch(`${url}/auth/v1/health`, { headers: { apikey: env.SUPABASE_SECRET_KEY }, signal: AbortSignal.timeout(10_000) });
+    report.serverKeyConnection = serverHealth.ok ? 'verified' : `http_${serverHealth.status}`;
     const server = createClient(url, env.SUPABASE_SECRET_KEY, options);
-    const { data, error } = await server.rpc('verify_request_security');
+    const { data, error, status } = await server.rpc('verify_request_security');
+    // Emit only bounded protocol codes, never provider messages/details or keys.
+    report.hostedAuditHttpStatus = status;
+    if (error) report.hostedAuditErrorCode = /^(?:PGRST\d{3}|[A-Z0-9]{5})$/.test(error.code ?? '') ? error.code : 'unclassified';
     report.hostedSecurityAudit = error ? 'not_verified' : data;
     report.hostedMigrationsVerified = !error && Object.values(data ?? {}).length === 8 && Object.values(data).every((value) => value === true);
     if (report.hostedMigrationsVerified) {
       for (const table of Object.keys(report.publicTableAccess)) {
         if (report.publicTableAccess[table] === 'not_exposed_or_missing') report.publicTableAccess[table] = 'denied_hidden_schema';
+      }
+    } else if (report.serverKeyConnection === 'verified') {
+      report.serverTableMetadata = {};
+      for (const table of ['requests', 'consents', 'request_rate_limits']) {
+        const column = table === 'request_rate_limits' ? 'rate_key' : 'id';
+        const sentinel = column === 'id' ? '00000000-0000-0000-0000-000000000000' : '0'.repeat(64);
+        const { status: tableStatus } = await server.from(table).select(column).eq(column, sentinel).limit(1);
+        report.serverTableMetadata[table] = tableStatus === 200 ? 'accessible' : `http_${tableStatus}`;
       }
     }
   } else { report.hostedSecurityAudit = 'requires_SUPABASE_SECRET_KEY'; }

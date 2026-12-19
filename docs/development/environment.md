@@ -35,6 +35,8 @@ npx vercel@latest env run --environment preview --scope yours-in-story -- npm ru
 
 ## Hosted Supabase: процедура міграції
 
+Перевірено 2026-12-20: серверний ключ доступний у Development/Preview, Auth health проходить. Аудит повертає `404 / PGRST202`, таблиці також недоступні через API. Перед будь-якою міграцією потрібно перевірити їх існування в PostgreSQL: ці відповіді API самі по собі не доводять відсутність таблиць.
+
 1. У [SQL Editor dev-проєкту](https://supabase.com/dashboard/project/uqdrvwcthcksoplqmdji/sql/new) перевірити `select to_regclass('public.requests'), to_regprocedure('public.verify_request_security()');`. Не читати реальні заявки.
 2. Якщо база порожня — підготувати показ обох міграцій `supabase/migrations/202612190001_requests.sql` і `202612200002_access_boundary.sql`, отримати окреме погодження, потім dry-run і застосування. Якщо таблиці вже є — спочатку звірити схему та історію, не запускати CREATE TABLE повторно й не видаляти дані.
 3. Виконати `select public.verify_request_security();`: усі 8 значень мають бути `true`. Ніколи не вимикати RLS для виправлення помилки.

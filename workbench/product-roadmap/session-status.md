@@ -17,11 +17,11 @@
 - Verified: Synthetic rows `REQ-20260922-004530-D6D035` and `REQ-20260922-004601-1CE758` were created.
 - Completed: Owner confirmed the final website submission appeared in both email and Google Sheets on 2026-12-19; baseline tagged v0.4.
 - In progress: v0.5 Foundation & Migration, tracked in workbench/nextjs-foundation/. Temporary UI approved; Next.js/Supabase clients, explicit access migrations and existing Vercel project link prepared.
-- Verified: Vercel project uses Next.js/Node 24 at root '.'. Public Supabase connection works; hosted schema/server key verification still pending.
+- Verified: Vercel project uses Next.js/Node 24 at root '.'. Public and server-key Supabase Auth health checks pass in Development/Preview; server key is now present.
 - Verified: local lint/typecheck/build, 74 Vitest/PostgreSQL tests and 14 Playwright tests passed; temporary desktop/mobile screenshots inspected.
 - Completed: temporary UI Preview is Ready; root/privacy/redirect/robots/disabled API HTTP checks passed. Link in nextjs-foundation session status.
-- Pending: resolve owner CLI login error, add separate SUPABASE_SECRET_KEY, separately approve hosted changes if needed, verify synthetic request/email. Main/GitHub Pages unchanged.
-- Blockers: hosted server configuration/schema audit unverified; GitHub Actions account billing lock requires owner action.
+- Pending: inspect hosted existence metadata (audit RPC returns 404/PGRST202), resolve owner CLI login error, separately approve hosted changes if needed, verify synthetic request/email. Main/GitHub Pages unchanged.
+- Blockers: hosted schema/security audit unverified; GitHub Actions account billing lock requires owner action.
 
 ## NEXT STEP
 

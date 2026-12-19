@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-20: owner added SUPABASE_SECRET_KEY. Both Vercel environments pass server-key Auth health, but audit RPC returns 404/PGRST202 and table sentinel probes return 404. Added only protocol status/code diagnostics; no provider error messages, customer rows or secrets. Requested read-only SQL existence flags before considering any hosted change.
+
 - 2026-12-20: owner reports Supabase CLI login failure and only public Vercel variables visible. Ask for sanitized error and a new SUPABASE_SECRET_KEY rather than replacing either public variable. Never inspect .env.local or request credentials in chat.
 - 2026-12-20: deployed temporary UI Preview with intake disabled. HTTP smoke checks passed; this is not evidence of hosted database writes or email receipt.
 
