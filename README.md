@@ -29,6 +29,8 @@ npx vercel@latest env run --environment development --scope yours-in-story -- np
 
 Без готової серверної конфігурації `REQUESTS_ENABLED=false`; API повертає безпечний 503. Успіх не імітується. Публічні Supabase-клієнти не можуть читати або записувати заявки.
 
+Hosted dev: обидві погоджені SQL-міграції застосовано 2026-12-20, усі 8 перевірок доступу заявок проходять у Development/Preview. Приймання залишається вимкненим до наскрізного тесту. Два окремі Advisor WARN щодо раніше створеної `rls_auto_enable()` очікують погодження виправлення; деталі в [конфігурації середовища](docs/development/environment.md).
+
 ## Перевірки
 
 ```powershell

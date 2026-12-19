@@ -25,6 +25,8 @@ Personalized illustrated gift books. Initial market: Ukraine.
 - Public clients use NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Never substitute the public key for SUPABASE_SECRET_KEY.
 - Supabase automatic table grants are disabled. Every migration must explicitly grant the server role and enforce RLS; no guest read/write policies on request/consent tables.
 - Keep REQUESTS_ENABLED=false until hosted development migrations, grants and access checks pass.
+- Both foundation migrations were applied to the approved dev project on 2026-12-20; all eight request-security checks pass in Development/Preview. Intake is still disabled pending the synthetic end-to-end check.
+- Pre-existing rls_auto_enable() EXECUTE warnings have a SQL proposal in supabase/proposals/, not an applied migration. Do not apply it without separate owner approval.
 - Preserve existing local environment values before pulls; .env.local and .vercel must stay ignored. Never log credential values.
 - Do not inspect .env.local contents. Prefer runtime configuration via `vercel env run` for checks; the owner enters any missing secret directly in their environment.
 - Before hosted schema/settings/function changes, show the exact change and wait for owner approval. Do not run db pull/repair/push or config push implicitly.

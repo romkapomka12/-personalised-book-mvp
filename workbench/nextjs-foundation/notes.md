@@ -1,5 +1,10 @@
 # Decisions
 
+- 2026-12-20: owner approved both migrations; CLI login was found working, linked existing project, preflight/dry-run matched exact scope, then applied both with --skip-vault. Runtime security checks now pass in Development/Preview (8/8) and public table access is denied. CLI labels the main database branch "production"; this is the explicitly approved yours-in-story-dev project ref, not a Vercel Production deployment.
+- 2026-12-20: security advisor found pre-existing public.rls_auto_enable() SECURITY DEFINER EXECUTE grants to anon/authenticated. Confirmed metadata only; no exploit tests or changes to that function. Prepared a separate proposal, not an active migration, pending approval. Intake stays disabled and no test data/email was created under the two-migration approval.
+
+- 2026-12-20: owner returned false/false/false/false for the four read-only existence flags. The three intake tables and audit function are absent. Request scoped approval for the two already-reviewed/tested migrations; do not treat this diagnostic reply as permission to mutate hosted schema.
+
 - 2026-12-20: owner added SUPABASE_SECRET_KEY. Both Vercel environments pass server-key Auth health, but audit RPC returns 404/PGRST202 and table sentinel probes return 404. Added only protocol status/code diagnostics; no provider error messages, customer rows or secrets. Requested read-only SQL existence flags before considering any hosted change.
 
 - 2026-12-20: owner reports Supabase CLI login failure and only public Vercel variables visible. Ask for sanitized error and a new SUPABASE_SECRET_KEY rather than replacing either public variable. Never inspect .env.local or request credentials in chat.

@@ -20,8 +20,9 @@
 - Verified: Vercel project uses Next.js/Node 24 at root '.'. Public and server-key Supabase Auth health checks pass in Development/Preview; server key is now present.
 - Verified: local lint/typecheck/build, 74 Vitest/PostgreSQL tests and 14 Playwright tests passed; temporary desktop/mobile screenshots inspected.
 - Completed: temporary UI Preview is Ready; root/privacy/redirect/robots/disabled API HTTP checks passed. Link in nextjs-foundation session status.
-- Pending: inspect hosted existence metadata (audit RPC returns 404/PGRST202), resolve owner CLI login error, separately approve hosted changes if needed, verify synthetic request/email. Main/GitHub Pages unchanged.
-- Blockers: hosted schema/security audit unverified; GitHub Actions account billing lock requires owner action.
+- Completed: owner-approved two migrations applied after dry-run; CLI login/link works, migration history matches, all eight request-security checks pass in Development/Preview and public table access is denied.
+- Pending: separately approve the prepared pre-existing auto-RLS function EXECUTE fix and Preview synthetic request/email test. Intake remains disabled. Main/GitHub Pages unchanged.
+- Blockers: two advisor WARNs for pre-existing rls_auto_enable() privileges await scoped approval; GitHub Actions account billing lock requires owner action.
 
 ## NEXT STEP
 

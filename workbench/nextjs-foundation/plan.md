@@ -12,6 +12,7 @@ Status: IN_PROGRESS
 - [x] Add server-side Formspree adapter and notification status tracking.
 - [x] Add CI, unit/database/browser checks (74 Vitest/PostgreSQL + 14 Playwright passed locally; remote CI billing blocked).
 - [x] Authenticate Vercel CLI and link existing project; fix framework/Node settings.
-- [ ] Complete owner Supabase CLI login and link; verify hosted schema/permissions.
+- [x] Complete owner Supabase CLI login/link; apply both approved migrations after dry-run; verify all eight request security checks in Development/Preview and matching migration history.
+- [ ] Resolve pre-existing auto-RLS function EXECUTE warnings after separate approval (proposal prepared).
 - [ ] Verify synthetic database write and notification on Vercel Preview.
 - [ ] Prepare PR with screenshots and validation evidence; do not merge.

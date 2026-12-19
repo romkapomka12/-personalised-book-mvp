@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-20: applied both owner-approved foundation migrations to hosted dev after dry-run; migration history matches and all eight request-security checks pass in Development/Preview. Intake remains disabled. Prepared an unapplied proposal for pre-existing auto-RLS function EXECUTE warnings.
+
 ## 0.5.0 — Unreleased
 
 - Next.js, strict TypeScript, Tailwind, shared validation, guest request API.
