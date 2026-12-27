@@ -1,5 +1,7 @@
 # Context
 
+- Externally managed DEV-only health monitoring was reported by the owner on 2026-12-26: pg_cron, yis_ops, yis_ops.dev_health, yis_ops.check_dev_health(), job yis-dev-health (17 */6 * * *, UTC). Installed via SQL Editor, outside application migrations. Do not delete/recreate/modify without explicit approval; do not propagate the job to Production. Canonical inventory: docs/infrastructure/supabase-dev.md.
+
 - Approved sprint: v0.5 Foundation & Migration.
 - Brand: Yours in Story. Ukrainian UI; Ukrainian/English book language.
 - Owner approved a minimal temporary editorial landing on 2026-12-20. Final branded redesign is deferred; no further design approval needed for v0.5.

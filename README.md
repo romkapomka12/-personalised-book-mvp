@@ -1,6 +1,6 @@
 # Yours in Story
 
-Персоналізовані дитячі книги. **v0.5 — Foundation & Migration**, гілка `feat/nextjs-foundation`, [Draft PR №1](https://github.com/romkapomka12/-personalised-book-mvp/pull/1).
+Персоналізовані дитячі книги. **v0.5.1 — Stabilization & Release**, гілка `fix/v0.5.1-stabilization`. [PR №1](https://github.com/romkapomka12/-personalised-book-mvp/pull/1) merged у main: `7c128a117ad876b157642d92a4dd709b30bacac2`.
 
 ## Реалізовано
 
@@ -10,10 +10,15 @@
 - Серверний API заявок, ідемпотентність, транзакційні requests/consents, спільний rate limit, Formspree-адаптер.
 - Browser/SSR-клієнти Supabase з publishable key та окремий привілейований серверний запис. Вхід покупців ще не реалізовано.
 - SQL-міграції, явні GRANT, RLS deny-політики для браузерних ролей і server-only аудит доступів.
+- v0.5.1: provider accepted / confirmed failure / unknown outcome, структурована діагностика без персональних даних і без автоматичного retry. Четверту SQL-міграцію погоджено й застосовано до DEV 2026-12-27; історія 4/4, доступи Development/Preview 8/8, Security Advisor без WARN/ERROR. Public intake вимкнений. [Звіт міграції](docs/development/notification-migration-verification.md).
 
-Hosted dev: Vercel `yours-in-story/yours-in-story-dev`, Supabase `uqdrvwcthcksoplqmdji` (eu-central-1). Нових проєктів не створюємо. Production, main і поточний GitHub Pages не перемикаємо.
+Мінімальний стек: Next.js, Vercel, Supabase, GitHub. Без VPS, Python backend, Redis, платного CI та AI API. Кожна функція — окрема гілка й перевірений PR у main; Story Engine почнеться з Mock Provider після стабілізації.
 
-[Vercel Preview](https://yours-in-story-7i5m949cx-yours-in-story.vercel.app) — тимчасовий інтерфейс; потрібен вхід у Vercel. HTTP-перевірки пройшли: головна/приватність 200, `privacy.html` 308, robots забороняє індексацію. Приймання заявок вимкнене (503) до перевірки hosted-схеми та серверного ключа. [Desktop](docs/design/temporary-desktop.png) · [Mobile](docs/design/temporary-mobile.png).
+Hosted dev: Vercel `yours-in-story/yours-in-story-dev`, Supabase `uqdrvwcthcksoplqmdji` (eu-central-1). Проєкти не відтворюємо. GitHub Pages лишається чинним legacy-сайтом. Виявлено старе Vercel Production `4137684` (до merge), Ready, без Supabase-конфігурації та з API 503; новий Production не запускали. [Деталі середовищ](docs/development/stabilization-release.md).
+
+Поточна зовнішня перевірка 2026-12-27: історична адреса GitHub Pages `https://romkapomka12.github.io/-personalised-book-mvp/` повертає **404**. Налаштування Pages у цьому спринті не змінювали; причина ще не встановлена, потрібна окрема перевірка власником. Наявність старих HTML-файлів і успішного історичного deploy не доводить поточну доступність сайту.
+
+[Vercel Preview](https://yours-in-story-22kt9pkvg-yours-in-story.vercel.app) — тимчасовий інтерфейс; потрібен вхід у Vercel. Розгортання відповідає head PR `4efd7c6`. Приймання заявок вимкнене: HTTP 503 повторно підтверджено 2026-12-27. Історичні HTTP-перевірки головної/приватності/redirect/robots пройшли. [Desktop](docs/design/temporary-desktop.png) · [Mobile](docs/design/temporary-mobile.png).
 
 ## Запуск
 
@@ -29,9 +34,11 @@ npx vercel@latest env run --environment development --scope yours-in-story -- np
 
 Без готової серверної конфігурації `REQUESTS_ENABLED=false`; API повертає безпечний 503. Успіх не імітується. Публічні Supabase-клієнти не можуть читати або записувати заявки.
 
-Hosted dev: дві міграції основи та окреме погоджене виправлення прав `rls_auto_enable()` застосовано 2026-12-20. Усі 8 перевірок доступу заявок проходять у Development/Preview; Security Advisor не показує WARN/ERROR. Власник відклав hosted-тест заявки/email, тому приймання залишається вимкненим. Деталі в [конфігурації середовища](docs/development/environment.md).
+Hosted dev: міграції основи й погоджене виправлення прав `rls_auto_enable()` застосовано 2026-12-20. Після погодженого hosted-тесту 2026-12-27 підтверджено одну заявку/згоду, повтор без дублів, локальність фото та отримання одного листа. Адаптер записав `failed` попри доставку; причина не доведена. Тестові записи й увімкнений Preview видалені, поточний API знову 503. Development/Preview мають 8/8 перевірок доступу й вимкнений intake. Історичні runtime-логи неповні; білінговий блокер CI усунено. Деталі — у [hosted verification](docs/development/hosted-verification.md).
 
 ## Перевірки
+
+Перед merge: `npm run verify` (lint/typecheck/unit/PostgreSQL/build/перевірка клієнтських артефактів) або `npm run verify:full` (+ Chromium/Playwright). Усі автоматичні перевірки локальні, intake примусово вимкнений. [Процес і вимоги](docs/development/testing.md).
 
 ```powershell
 npm run lint
@@ -45,7 +52,7 @@ npx vercel@latest env run --environment development --scope yours-in-story -- np
 
 Vitest перевіряє SQL-міграції на PostgreSQL/PGlite та серверну логіку. Playwright перевіряє форму й лендінг на desktop/mobile. Для hosted-перевірки використовуємо лише синтетичні дані. Актуальні результати та блокери — у workbench.
 
-GitHub Actions залишено увімкненим; білінгове блокування акаунта власник вирішує окремо. Локальні результати не означають успіх remote CI.
+GitHub Actions відновлено після виправлення способу оплати власником: [Application checks 52103388137](https://github.com/romkapomka12/-personalised-book-mvp/actions/runs/52103388137), attempt 2, SUCCESS на `4c2493b`. Білінг більше не є активним блокером. Перед merge потрібен успішний Application checks саме для актуального head PR; `npm run verify:full` залишається локальною перевіркою. CI запускається для PR у main, push у main та вручну; застарілі запуски одного PR/гілки скасовуються. GitHub Actions — CI, Vercel — розгортання, Supabase — БД, VS Code — розробка.
 
 ## Supabase CLI та MCP
 
@@ -62,8 +69,11 @@ CLI зафіксовано в devDependencies. Каталог міграцій �
 - [Підключення hosted dev](docs/development/setup.md)
 - [Змінні середовища](docs/development/environment.md)
 - [Архітектура/API](docs/architecture/overview.md)
+- [Стани сповіщення й SQL-пропозиція](docs/architecture/notification-outcomes.md)
+- [Локальна перевірка перед merge](docs/development/testing.md)
+- [Стабілізація та план релізних тегів](docs/development/stabilization-release.md)
 - [База та доступи](docs/architecture/database.md)
 - [Приватність](docs/security/privacy.md)
-- [Поточний checkpoint](workbench/nextjs-foundation/session-status.md)
+- [Поточний checkpoint](workbench/v051-stabilization/session-status.md)
 
 Тег `v0.4` зберігає підтверджену стару версію локально. Старі HTML/CSS/JS залишаються для поточного GitHub Pages.

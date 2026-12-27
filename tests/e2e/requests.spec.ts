@@ -25,7 +25,7 @@ test('photo remains local, submission contains only allowlisted text and resets 
   await page.route('**/api/requests', async (route) => {
     payload = route.request().postDataJSON();
     expect(await route.request().headerValue('idempotency-key')).toBeTruthy();
-    await route.fulfill({ json: { requestId: id, notification: 'sent' } });
+    await route.fulfill({ json: { requestId: id, notification: 'accepted' } });
   });
   page.on('request', (request) => {
     if (!request.url().startsWith('http://127.0.0.1:3100') && !request.url().startsWith('blob:')) outsideRequests.push(request.url());
@@ -66,7 +66,7 @@ test('preserves operation key after an ambiguous failure and disables duplicate 
     keys.push(await route.request().headerValue('idempotency-key'));
     if (keys.length === 1) { await route.abort(); return; }
     await new Promise<void>((resolve) => { release = resolve; });
-    await route.fulfill({ json: { requestId: randomUUID(), notification: 'failed' } });
+    await route.fulfill({ json: { requestId: randomUUID(), notification: 'unknown' } });
   });
   await page.goto('/'); await fill(page);
   await page.getByRole('button', { name: 'Надіслати заявку' }).click();

@@ -2,9 +2,26 @@
 
 - Workstream: product-roadmap
 - Status: IN_PROGRESS
-- Last Updated: 2026-12-20
+- Last Updated: 2026-12-27
+
+## Current final release checkpoint
+
+- v0.5.1: owner-approved fourth DEV migration applied 2026-12-27; local/remote history 4/4, Development/Preview 8/8, Security Advisor no WARN/ERROR. accepted/unknown/legacy sent supported, auto-RLS and DEV health preserved. Intake false; no new requests/email. Evidence: docs/development/notification-migration-verification.md.
+- Billing blocker closed. Final current-head CI/Preview and Ready for Review handoff tracked in active v051 checkpoint/PR #2. Owner handles final Merge and main CI/automatic Production; Story Engine begins only after release confirmation/new instruction. Historical blockers below are superseded, not active.
 
 ## Progress
+
+- Current stabilization: PR #1 merged at 7c128a1; v0.5.1 active on fix/v0.5.1-stabilization, workbench/v051-stabilization/. Minimal stack and separate feature branches/PRs agreed; Story Engine follows with Mock Provider. No Story Engine code, paid services or redesign added. Historical v0.5 evidence below is preserved.
+- Current CI update: owner resolved payment on 2026-12-27; run 52103388137 attempt 2/job 161118789658 succeeded on 4c2493b, independently verified. Billing is no longer active. Current-head remote CI success required before merge; main PR/push/manual triggers and concurrency updated. Keep local verify:full; no transfer of tests to Vercel.
+
+## Historical v0.5 checkpoint (superseded by stabilization)
+
+- Current (2026-12-27): roadmap updated through v2.0 and decomposed into v0.6.0–v0.6.9; v0.8.5 is a separate Professional UI/UX + Unslop sprint. v0.6.0 attachment is planning input; no Story Engine implementation started.
+- v0.5 approved hosted test completed: one UI request/consent, idempotent replay without duplicates, actual single email receipt and browser photo privacy verified. Notification status failed despite delivery; exact cause unproven. Approved test records and enabled Preview removed; baseline 503, deleted URL 404, both environment audits still 8/8 and intake false. Evidence: docs/development/hosted-verification.md.
+- Local checks pass (75 unit/PostgreSQL + 14 browser tests, typecheck/build, lint with one existing tooling warning). v0.6.0 architecture can begin; final v0.5 sign-off still records CI, runtime-log evidence and notification-outcome limitations.
+- Application checks rerun attempt 2 failed before reported steps; current detailed cause unavailable, historical billing issue remains documented. GitHub Pages succeeded. Main, Production and workflows unchanged.
+
+## Historical checkpoints (2026-12-20)
 
 - Completed: v0.3 closed.
 - Completed: v0.4 uses a separate `Заявки` sheet in the existing business-research spreadsheet.
@@ -27,4 +44,4 @@
 
 ## NEXT STEP
 
-Continue from workbench/nextjs-foundation/session-status.md.
+Continue from workbench/v051-stabilization/session-status.md.

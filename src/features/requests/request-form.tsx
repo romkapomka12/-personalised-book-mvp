@@ -5,9 +5,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { uk } from '@/content/uk';
-import { requestSchema, validatePhoto, type BookRequestInput, type BookRequest, type RequestResult } from '@/lib/requests/schema';
+import { requestSchema, notificationStatusSchema, validatePhoto, type BookRequestInput, type BookRequest, type RequestResult } from '@/lib/requests/schema';
 
-const resultSchema = z.object({ requestId: z.string().uuid(), notification: z.enum(['sent', 'pending', 'failed', 'sending']) });
+const resultSchema = z.object({ requestId: z.string().uuid(), notification: notificationStatusSchema });
 
 export function RequestForm() {
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<BookRequestInput, unknown, BookRequest>({
@@ -63,7 +63,7 @@ export function RequestForm() {
       }
       const saved = resultSchema.parse(await response.json());
       setResult(saved);
-      setStatus(saved.notification === 'sent' ? uk.form.success : uk.form.emailPending);
+      setStatus(['accepted', 'sent'].includes(saved.notification) ? uk.form.success : uk.form.emailPending);
       operation.current = null;
       reset();
       clearPhoto();

@@ -48,6 +48,6 @@ npx vercel@latest env run --environment preview --scope yours-in-story -- npm ru
 
 До перевірки міграцій API залишається вимкненим. Повний наскрізний тест включає одну синтетичну заявку, ID, consent, повтор без дубля та email. Не вважати прийняття Formspree доказом отримання листа в inbox.
 
-GitHub Actions не вимикати: власник розв’язує питання білінгу окремо. Не плутати блокування runner з падінням тестів.
+GitHub Actions відновлено 2026-12-27 після виправлення способу оплати власником. Run 52103388137 attempt 2 успішний на 4c2493b; billing більше не активний блокер. Перед merge потрібен успіх Application checks для поточного head PR і локальний verify:full. CI лишається у GitHub Actions; [процес перевірки](testing.md).
 
 Довідка: [Next.js quickstart](https://supabase.com/docs/guides/getting-started/quickstarts/nextjs), [SSR clients](https://supabase.com/docs/guides/auth/server-side/creating-a-client), [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started), [Vercel env](https://vercel.com/docs/cli/env).

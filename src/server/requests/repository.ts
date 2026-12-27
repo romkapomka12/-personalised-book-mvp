@@ -1,12 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
-import { POLICY_VERSION, type BookRequest } from '@/lib/requests/schema';
+import { POLICY_VERSION, notificationStatusSchema, type BookRequest } from '@/lib/requests/schema';
 import { RequestError, type RequestRepository } from './types';
 import type { Database } from '@/lib/supabase/database.types';
 
 const savedSchema = z.object({
   request_id: z.string().uuid(), created: z.boolean(),
-  notification_status: z.enum(['sent', 'pending', 'failed', 'sending']),
+  notification_status: notificationStatusSchema,
 });
 
 export function createRepository(url: string, secret: string): RequestRepository {
@@ -34,7 +34,7 @@ export function createRepository(url: string, secret: string): RequestRepository
       if (error) throw new RequestError('unavailable');
       return data === true;
     },
-    async finishNotification(requestId: string, status: 'sent' | 'failed') {
+    async finishNotification(requestId, status) {
       const { error } = await db.rpc('finish_request_notification', { p_request_id: requestId, p_status: status });
       if (error) throw new RequestError('unavailable');
     },

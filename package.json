@@ -1,6 +1,6 @@
 {
   "name": "yours-in-story",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "engines": {
     "node": "24.x"
@@ -15,6 +15,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:db": "vitest run tests/integration/database.test.ts",
+    "verify": "node scripts/verify-local.mjs",
+    "verify:full": "node scripts/verify-local.mjs --full",
+    "verify:browser": "node scripts/verify-local.mjs --browser",
     "design:serve": "node scripts/design-server.mjs",
     "verify:connection": "node scripts/verify-supabase.mjs"
   },
