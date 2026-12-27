@@ -1,0 +1,4 @@
+# Preserve upstream bytes and the hashes in UPSTREAM.json across checkouts.
+* -text
+# The unmodified upstream license intentionally ends with a blank line.
+LICENSE whitespace=-blank-at-eof

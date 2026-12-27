@@ -1,0 +1,8 @@
+interface:
+  display_name: "Unslop"
+  short_description: "Turn vibecoded, AI-looking UI into a designed interface"
+  default_prompt: "Use $unslop on this screen so it stops looking AI-generated."
+
+# Yours in Story override: explicit invocation only; see ../UPSTREAM.md.
+policy:
+  allow_implicit_invocation: false

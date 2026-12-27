@@ -19,7 +19,9 @@ export const requestSchema = z.object({
 
 export type BookRequest = z.output<typeof requestSchema>;
 export type BookRequestInput = z.input<typeof requestSchema>;
-export type RequestResult = { requestId: string; notification: 'sent' | 'pending' | 'failed' | 'sending' };
+// `sent` is a legacy provider-acceptance value, never proof of inbox delivery.
+export const notificationStatusSchema = z.enum(['accepted', 'unknown', 'sent', 'pending', 'failed', 'sending']);
+export type RequestResult = { requestId: string; notification: z.infer<typeof notificationStatusSchema> };
 
 export function validatePhoto(file: Pick<File, 'size' | 'type'>): string | null {
   if (!PHOTO_TYPES.includes(file.type)) return 'Оберіть JPG, PNG, WebP, HEIC або HEIF.';

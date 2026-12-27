@@ -19,7 +19,7 @@ Browser -> POST /api/requests -> validation -> PostgreSQL transaction
 
 Поля: `email` (до 254), `parentName` (необов’язково, до 100), `childName` (1–60), `childAge` (ціле 3–8), `bookLanguage` (`uk|en`), `bookTheme` (`space|forest|dinosaurs`), `childInterests` (необов’язково, до 500), `privacyConsent: true`, `company: ""` (honeypot). Тіло запиту до 8192 байт, включно з потоковими запитами без Content-Length.
 
-Успіх: HTTP 200, `{ "requestId": "<UUID>", "notification": "sent|pending|sending|failed" }`. Лише після підтвердження транзакції. Публічного читання заявок немає.
+Успіх: HTTP 200, `{ "requestId": "<UUID>", "notification": "accepted|unknown|failed|pending|sending|sent" }`. Лише після підтвердження транзакції. `sent` — legacy, а accepted не означає delivered. Публічного читання заявок немає.
 
 Помилки: 400 — дані/ключ/JSON; 403 — сторонній Origin; 409 — ключ зі зміненими даними; 413 — завелике тіло; 415 — формат; 429 — ліміт із `Retry-After: 900`; 503 — база/налаштування недоступні. Відповіді не кешуються й не містять введених персональних даних.
 
@@ -27,7 +27,7 @@ Browser -> POST /api/requests -> validation -> PostgreSQL transaction
 
 ## Доставка email
 
-Повторна спроба може атомарно забрати лише `pending`-сповіщення. Після успіху статус `sent`, після помилки — `failed`. Зависле `sending` потребує ручної перевірки: зовнішній сервіс міг уже прийняти повідомлення. Автоматичний повтор `sending/failed` не виконується, бо Formspree не гарантує ідемпотентність.
+Повторна спроба може атомарно забрати лише `pending`-сповіщення. v0.5.1 розрізняє provider accepted, явну відмову failed та unknown outcome; зависле sending потребує ручної перевірки. Автоматичних повторів фінальних/невідомих станів немає. [Контракт, безпечна діагностика та локальна SQL-пропозиція](notification-outcomes.md). Нова міграція ще не застосована hosted; intake вимкнений.
 
 Немає гарантії exactly-once доставки зовнішньої пошти або фонового автоматичного відновлення. Збережена заявка є джерелом істини. Власник перевіряє статуси в Dashboard.
 

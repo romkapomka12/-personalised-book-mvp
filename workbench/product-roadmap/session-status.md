@@ -2,9 +2,18 @@
 
 - Workstream: product-roadmap
 - Status: IN_PROGRESS
-- Last Updated: 2026-12-20
+- Last Updated: 2026-12-27
 
 ## Progress
+
+- Current stabilization: PR #1 merged at 7c128a1; v0.5.1 active on fix/v0.5.1-stabilization, workbench/v051-stabilization/. Minimal stack and separate feature branches/PRs agreed; Story Engine follows with Mock Provider. No Story Engine code, paid services or redesign added. Historical v0.5 evidence below is preserved.
+
+- Current (2026-12-27): roadmap updated through v2.0 and decomposed into v0.6.0–v0.6.9; v0.8.5 is a separate Professional UI/UX + Unslop sprint. v0.6.0 attachment is planning input; no Story Engine implementation started.
+- v0.5 approved hosted test completed: one UI request/consent, idempotent replay without duplicates, actual single email receipt and browser photo privacy verified. Notification status failed despite delivery; exact cause unproven. Approved test records and enabled Preview removed; baseline 503, deleted URL 404, both environment audits still 8/8 and intake false. Evidence: docs/development/hosted-verification.md.
+- Local checks pass (75 unit/PostgreSQL + 14 browser tests, typecheck/build, lint with one existing tooling warning). v0.6.0 architecture can begin; final v0.5 sign-off still records CI, runtime-log evidence and notification-outcome limitations.
+- Application checks rerun attempt 2 failed before reported steps; current detailed cause unavailable, historical billing issue remains documented. GitHub Pages succeeded. Main, Production and workflows unchanged.
+
+## Historical checkpoints (2026-12-20)
 
 - Completed: v0.3 closed.
 - Completed: v0.4 uses a separate `Заявки` sheet in the existing business-research spreadsheet.
@@ -27,4 +36,4 @@
 
 ## NEXT STEP
 
-Continue from workbench/nextjs-foundation/session-status.md.
+Continue from workbench/v051-stabilization/session-status.md.

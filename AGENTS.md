@@ -8,11 +8,11 @@ Personalized illustrated gift books. Initial market: Ukraine.
 - Read `workbench/README.md`, `workbench/ACTIVE`, then the active session status.
 - Use feature branches and Conventional Commits. Keep `main` and GitHub Pages stable.
 - Update the active plan/status and documentation after meaningful changes.
-- v0.5 is Foundation & Migration; auth, AI, payments, uploads and PDF are future scope.
+- v0.5 is Foundation & Migration; v0.5.1 stabilizes notification outcomes, observability and release workflow. Auth, Story Engine, payments, uploads and PDF are future scope. Keep the minimal Next.js/Vercel/Supabase/GitHub stack; no VPS, Python backend, Redis or paid CI.
 - Owner approved a temporary minimal editorial landing on 2026-12-20. No further design approval is needed for v0.5; final premium redesign is deferred.
-- Do not merge or switch production hosting during this sprint.
+- New work uses a separate branch and reviewed PR into main. Do not merge, switch hosting, publish tags or change Production settings without explicit owner approval.
 - Use the existing Vercel `yours-in-story/yours-in-story-dev` and Supabase `uqdrvwcthcksoplqmdji` (Free, eu-central-1). Do not recreate projects, upgrade plans or deploy Production.
-- Keep PR #1 Draft. GitHub Actions billing lock is handled by the owner; keep CI enabled and validate locally.
+- Owner merged PR #1 at 7c128a117ad876b157642d92a4dd709b30bacac2. v0.5.1 uses fix/v0.5.1-stabilization and a separate PR. GitHub Actions billing lock is handled by the owner; workflow remains enabled unless specifically instructed otherwise. Validate locally.
 
 ## Engineering
 
@@ -25,13 +25,16 @@ Personalized illustrated gift books. Initial market: Ukraine.
 - Public clients use NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Never substitute the public key for SUPABASE_SECRET_KEY.
 - Supabase automatic table grants are disabled. Every migration must explicitly grant the server role and enforce RLS; no guest read/write policies on request/consent tables.
 - Keep REQUESTS_ENABLED=false until hosted development migrations, grants and access checks pass.
-- Both foundation migrations were applied to the approved dev project on 2026-12-20; all eight request-security checks pass in Development/Preview. Intake is still disabled pending the synthetic end-to-end check.
+- Both foundation migrations were applied to the approved dev project on 2026-12-20; all eight request-security checks pass in Development/Preview. The approved single-operation hosted test completed on 2026-12-27; shared intake remains disabled after verification.
 - Owner approved and the CLI applied 20261219231519_restrict_auto_rls_execute.sql on 2026-12-20. Security Advisor has no WARN/ERROR findings; the existing auto-RLS trigger remains enabled.
-- Owner explicitly deferred the hosted Preview synthetic request/email test on 2026-12-20. Do not run it or enable intake until the owner authorizes resuming it. Local mocked tests remain allowed.
+- Owner explicitly approved and the agent completed one hosted UI submission plus identical replay on 2026-12-27. One request/consent and one actual email were verified; notification status was failed despite delivery (cause unproven; do not resend automatically). The identified request/consent and new test-enabled Preview were deleted; baseline API returns 503, removed URL 404, shared REQUESTS_ENABLED=false. This approval is consumed, not standing authorization for more enabled deployments/tests. Details and remaining CI/log limitations: docs/development/hosted-verification.md. Local mocked tests remain allowed.
 - Preserve existing local environment values before pulls; .env.local and .vercel must stay ignored. Never log credential values.
 - Do not inspect .env.local contents. Prefer runtime configuration via `vercel env run` for checks; the owner enters any missing secret directly in their environment.
 - Before hosted schema/settings/function changes, show the exact change and wait for owner approval. Do not run db pull/repair/push or config push implicitly.
+- DEV-only externally managed infrastructure exists in uqdrvwcthcksoplqmdji: pg_cron, schema yis_ops, table yis_ops.dev_health, function yis_ops.check_dev_health(), job yis-dev-health (17 */6 * * *, UTC). Do not delete, recreate or modify these objects, their permissions or schedule during migrations without explicit approval. Never propagate this scheduled job to Production. See docs/infrastructure/supabase-dev.md before planning migrations or schema reconciliation.
 - Never commit secrets or customer data; never log request payloads.
+- Notification accepted means provider HTTP acceptance, never delivered. Unknown transport/5xx outcomes or status-write failures must never trigger automatic email retry. Structured diagnostics use the allowlist in src/server/requests/diagnostics.ts only, without provider URLs/bodies or raw errors.
+- 20261227112303_notification_outcomes.sql is a local-only v0.5.1 proposal, NOT applied hosted. It adds accepted/unknown while preserving legacy sent; approve the exact migration before applying. Keep hosted intake false until the proposed schema and application are deliberately verified together.
 - Use synthetic data in tests and Preview. No paid services without owner agreement.
 - Run lint, typecheck, unit/integration tests, build and browser tests before PR.
 
@@ -39,3 +42,13 @@ Personalized illustrated gift books. Initial market: Ukraine.
 
 Use Node 24 LTS and npm. `npm ci`, `npm run dev`, `npm run lint`,
 `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`.
+Preferred pre-merge checks: `npm run verify` or `npm run verify:full` (Chromium required). Database integration tests use embedded PGlite, never a hosted DB. See docs/development/testing.md.
+
+## Optional frontend review skill: unslop
+
+- Repository scope only: `.agents/skills/unslop/`. Source: https://github.com/heydamir/unslop, by Damir Sokolovsky (@heydamir), CC BY 4.0.
+- Installed upstream commit: `7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd`.
+- Invoke explicitly: `$unslop перевір дизайн головної сторінки; спочатку лише аудит`. Use for requested frontend design reviews and visual improvements; review-only requests do not authorize edits.
+- Implicit invocation is disabled in `agents/openai.yaml`. This skill is not required for backend, database, authentication, API, billing or infrastructure work. Existing privacy and approval rules still apply.
+- Update on a separate tooling branch: review a pinned upstream SHA, README, SKILL.md, license and every script/dependency; stage the full skill outside the repository, compare before replacing, retain attribution and the explicit-only policy, refresh the provenance manifest, then recheck Codex discovery. Never run downloaded scripts as part of installation/update or add application dependencies implicitly.
+- Provenance, script review and verification: [.agents/skills/unslop/UPSTREAM.md](.agents/skills/unslop/UPSTREAM.md).

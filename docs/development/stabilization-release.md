@@ -1,0 +1,35 @@
+# v0.5.1 — Stabilization & Release
+
+2026-12-27: PR #1 merged by owner at `7c128a117ad876b157642d92a4dd709b30bacac2` (11:16:41 UTC). Tested foundation head: `4efd7c64de1cf728b246e0a48a0a141b80bbaa34`. New branch `fix/v0.5.1-stabilization` starts at origin/main. Missing local commits 6489fa0/a607770/1d5f184 were cherry-picked in dependency order (new local identities 957e5d0/c492158/5b222ab); no reset, force push, old-branch deletion or duplicated app code.
+
+## Results and limits
+
+The previous one-operation [hosted test](hosted-verification.md) proved actual inbox receipt. No additional emails, requests, hosted data deletion or settings changes in v0.5.1. Historical transport cause is unproven; the broader misclassification is fixed locally. [Outcome contract](../architecture/notification-outcomes.md), [local testing](testing.md).
+
+`package.json` and lockfile version are 0.5.1. No new dependencies. The only vendored skill adjustment removes an unused import, with attribution/hash provenance preserved; no design review, helper execution or redesign.
+
+## Read-only infrastructure checkpoint
+
+- Vercel project remains `yours-in-story/yours-in-story-dev`, Next.js/Node 24, root repository; production branch main. No settings changed.
+- Existing **Production** `dpl_4bGMH2vWqqRqjh7Zm21U7BoUmjaE` is Ready at old `4137684899c7125071739a37ae5b42387cdd301d`, created before the current PR merge. There is no new Production at merge SHA in the inspected list. [Immutable URL](https://yours-in-story-djjkmrmx0-yours-in-story.vercel.app), alias [project-zuadn.vercel.app](https://project-zuadn.vercel.app). We did not create, promote, delete or reconfigure it. Existing target is not evidence that the new main commit has deployed.
+- Project Production has no application env entries. Existing Production snapshot lists no Supabase URL/publishable/secret key; therefore no configured DEV database connection was found. Do not add one without approval. Protected root 200, API 503, noindex; eight root-referenced JS files scanned without detected server credentials/markers. This is bounded artifact evidence, not proof about every possible historical deployment.
+- Foundation **Preview** [22kt9pkvg](https://yours-in-story-22kt9pkvg-yours-in-story.vercel.app) at 4efd7c6 remains available/protected: root 200, API 503, noindex, eight root-referenced JS files without detected server secrets. New stabilization Preview will be documented after PR publication/build.
+- Development/Preview configured names: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, RATE_LIMIT_SECRET, FORMSPREE_ENDPOINT, REQUESTS_ENABLED, APP_ENV. Shared flags false. No values/secrets printed or env files inspected.
+- Supabase `uqdrvwcthcksoplqmdji`: three approved migration versions hosted, `20261227112303` local-only/pending. Runtime Auth/access audit passes 8/8, browser access denied. It verifies the currently hosted access boundary, not application of the new migration. No hosted changes, no yis_ops/cron modifications.
+- Application checks workflow is active; existing run 50553030771 attempt 2 failed before steps. Earlier account billing error is recorded; no new detailed cause inferred. No paid CI, global Actions changes or workflow deletion/disablement. GitHub Pages configuration is unchanged.
+
+## Tag proposal — do not execute yet
+
+| Tag | Exact proposed target | Gate |
+| --- | --- | --- |
+| v0.4 | `27ed24f40342cca4ecd60a44ff2cf3f6c119fa75` | Existing local annotated tag already resolves here; annotation object is `95b3a5c1b78c146f6316dddc7801c055f205eb71`. Verify remote tag absence/presence before any separate publication approval; do not recreate |
+| v0.5.0 | `7c128a117ad876b157642d92a4dd709b30bacac2` | Owner's merged foundation; application matches tested 4efd7c6. Release notes retain CI/log limitations; separate tag approval |
+| v0.5.1 | Tested stabilization PR head SHA, to be stated in the PR/final report after commit | Candidate only until review and explicit release approval; if targeting a later merge commit, obtain and verify its actual SHA instead of predicting it |
+
+No tags created/published by this sprint. A future merge SHA cannot be supplied as a verified fact before that merge exists. Review exact candidate SHA and tree; never move an existing release tag implicitly.
+
+## Remaining release gates
+
+`npm run verify:full` passed: lint with no warnings, typecheck, 103 unit/PostgreSQL tests, production build, 12 client artifacts with zero sensitive matches, 14 desktop/mobile Playwright tests. The latest tested application has no new dependencies; package/lock/root versions all 0.5.1. `git diff 4efd7c6 origin/main` is empty, confirming the merged foundation tree matches the hosted-tested tree. `git ls-remote --tags origin` returned no remote tags at this checkpoint.
+
+Local verification and reviewable PR are the current scope. Before enabling any hosted intake, separately approve/apply only the proposed migration after dry-run and verify the deployed application/schema together. Production stays disabled. Remote CI/account handling is owner-controlled; historical runtime-log audit cannot be reconstructed by local tests. Story Engine can proceed in its own branch with Mock Provider after stabilization review; no AI spend needed.

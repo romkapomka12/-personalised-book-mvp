@@ -1,8 +1,17 @@
 # Changelog
 
+## 0.5.1 — Unreleased
+
+- Synchronize from merged PR #1 (7c128a1); preserve missing local Unslop, DEV-health and hosted verification documentation.
+- Distinguish provider acceptance, confirmed rejection and unknown notification outcome. Retain the 8s timeout and legacy sent compatibility; do not infer inbox delivery from HTTP 2xx or retry unknown outcomes.
+- Add allowlisted diagnostics, failure/replay tests, guarded verify/verify:full/browser commands and client-bundle audit. Fix unused Unslop import with provenance retained.
+- Prepare local-only 20261227112303_notification_outcomes.sql; NOT applied to hosted Supabase. Preserve existing data, RLS/GRANT and DEV-only health monitoring.
+- Read-only verification: existing old Vercel Production and foundation Preview return API 503, public browser bundles contain no detected server secrets. Workflow remains active but remote CI is unavailable; no Production settings, Pages or billing changes.
+- Actual receipt of the previous single hosted test email is already verified; no new email or hosted synthetic submission in this sprint.
+
 - 2026-12-20: applied both owner-approved foundation migrations and the separately approved auto-RLS EXECUTE fix to hosted dev after dry-runs. Migration history matches; all eight request-security checks pass in Development/Preview and Security Advisor has no WARN/ERROR. Intake remains disabled; owner deferred the hosted request/email test.
 
-## 0.5.0 — Unreleased
+## 0.5.0 — Foundation merged 2026-12-27 (release tag not published)
 
 - Next.js, strict TypeScript, Tailwind, shared validation, guest request API.
 - SQL: requests/consents transaction, idempotency, persistent rate limit, denied browser access.
@@ -13,7 +22,7 @@
 - Explicit server grants, restrictive browser deny policies and server-only permission audit.
 - Supabase CLI 3.7.0, local TOML configuration, Vercel link to existing Next.js/Node 24 project.
 - Vitest/PostgreSQL/Playwright checks and GitHub Actions.
-- Hosted schema, runtime server key and access checks verified. Preview end-to-end request/email test remains deferred by owner; Production is not activated.
+- Hosted schema, runtime server key and access checks verified. Approved single hosted request/consent/replay/email test completed, actual receipt confirmed and synthetic data/enabled deployment removed. Notification failed-vs-delivered discrepancy is the v0.5.1 follow-up; historical exact cause remains unproven.
 
 ## 0.4.0 — Baseline confirmed 2026-12-19
 

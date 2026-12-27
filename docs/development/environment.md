@@ -35,19 +35,21 @@ npx vercel@latest env run --environment preview --scope yours-in-story -- npm ru
 
 ## Hosted Supabase: процедура міграції
 
+Перед плануванням наступних міграцій або звіркою схеми прочитати [інвентар зовнішньої DEV-інфраструктури](../infrastructure/supabase-dev.md): адміністратор створив `pg_cron`, `yis_ops.*` і `yis-dev-health` через SQL Editor. Не видаляти, не відтворювати й не змінювати їх без окремого погодження; cron job не переносити до Production. Цей інвентар не є новою міграцією або дозволом на `db pull`/оновлення migration history.
+
 Перевірено 2026-12-20: після окремого погодження власника застосовано обидві міграції через CLI (`db push --remote=uqdrvwcthcksoplqmdji --skip-vault --dry-run --yes`, потім та сама команда без dry-run). Історія local/remote збігається. Development/Preview runtime-перевірки проходять: усі 8 значень аудиту `true`, публічний доступ до таблиць заборонений. Приймання заявок залишається вимкненим; запис заявки/email ще не перевірено.
 
 Окреме виправлення `20261219231519_restrict_auto_rls_execute.sql` погоджено й застосовано після dry-run 2026-12-20. EXECUTE на `public.rls_auto_enable()` відкликано у PUBLIC/anon/authenticated; власник postgres має EXECUTE, event trigger залишається активним. Security Advisor повертає порожній список WARN/ERROR. Локальний PostgreSQL-тест перевіряє також автоматичне ввімкнення RLS після відкликання прав.
 
 CLI створив UTC-версію `20261219231519`, яка сортується перед раніше застосованою 12-значною `202612200002`. Тому використано `--include-all --skip-vault`; dry-run підтвердив рівно один новий файл. Історія всіх трьох міграцій local/remote збігається, старі застосовані файли не перейменовувалися.
 
-Власник явно відклав hosted Preview-тест заявки/email. До нового дозволу не вмикати intake й не створювати тестові заявки; `REQUESTS_ENABLED=false` у Development/Preview. Локальні автоматичні тести зі штучними адаптерами не звертаються до hosted intake.
+2026-12-27 власник явно погодив [точний план тесту й відновлення](hosted-verification.md), і його виконано: одна заявка/згода, повтор без дублювання, отримано один лист, фото локальне. Статус сповіщення `failed` попри доставку; повторних надсилань не робили. Погоджені записи й новий увімкнений Preview видалені; початковий Preview повертає 503. Спільний `REQUESTS_ENABLED=false` у Development/Preview залишався незмінним; після очищення обидві runtime-перевірки знову мають 8/8 доступів. Зміна project env не вимикає старе immutable deployment — тому видалено саме нове тестове розгортання. Дозвіл стосувався однієї завершеної операції; для наступного hosted-тесту потрібне нове конкретне погодження. Локальні автоматичні тести зі штучними адаптерами не звертаються до hosted intake.
 
 1. У [SQL Editor dev-проєкту](https://supabase.com/dashboard/project/uqdrvwcthcksoplqmdji/sql/new) перевірити `select to_regclass('public.requests'), to_regprocedure('public.verify_request_security()');`. Не читати реальні заявки.
 2. Якщо база порожня — підготувати показ обох міграцій `supabase/migrations/202612190001_requests.sql` і `202612200002_access_boundary.sql`, отримати окреме погодження, потім dry-run і застосування. Якщо таблиці вже є — спочатку звірити схему та історію, не запускати CREATE TABLE повторно й не видаляти дані.
 3. Виконати `select public.verify_request_security();`: усі 8 значень мають бути `true`. Ніколи не вимикати RLS для виправлення помилки.
 4. Додати `SUPABASE_SECRET_KEY` у [Vercel env](https://vercel.com/yours-in-story/yours-in-story-dev/settings/environment-variables) лише для Development і Preview. Не вставляти значення в чат.
 5. Запустити обидві runtime-перевірки через `vercel env run`. Публічні ролі мають отримувати відмову доступу, а service_role — пройти аудит.
-6. Лише після цього окремо ввімкнути Development/Preview API, виконати одну синтетичну заявку, перевірити ID/consent/email та повтор без дубля. Очистити тестові записи після перевірки. Production не вмикати.
+6. Лише після окремого погодження виконати deployment-scoped hosted-тест за наведеним планом; очищення потребує погодження точних синтетичних записів. Спільні Development/Preview прапорці й Production не вмикати.
 
 Перша міграція атомарно зберігає заявку й згоду та обмежує частоту; друга явно задає schema/table/function GRANT, три restrictive deny-політики для anon/authenticated і server-only аудит. Server role має BYPASSRLS; публічні клієнти не отримують привілейований ключ.

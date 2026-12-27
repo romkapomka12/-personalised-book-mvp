@@ -3,12 +3,14 @@ import { readFile, readdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { syntheticRequest } from '../fixtures';
+import { saveRequest } from '../../src/server/requests/service';
+import type { NotificationOutcome, NotificationStatus, RequestRepository } from '../../src/server/requests/types';
 
 // Runs the actual migration on embedded PostgreSQL, without a hosted account.
 const db = new PGlite();
 const fingerprint = 'a'.repeat(64);
 const rate = () => randomUUID().replaceAll('-', '').repeat(2);
-async function save(key = randomUUID(), rateKey = rate(), print = fingerprint, input = syntheticRequest) {
+async function save(key: string = randomUUID(), rateKey = rate(), print = fingerprint, input = syntheticRequest) {
   const result = await db.query<{ saved: { request_id: string; created: boolean; notification_status: string } }>(
     'select public.save_book_request($1::jsonb, $2::uuid, $3, $4, $5) as saved',
     [JSON.stringify(input), key, print, rateKey, '2026-12-19']);
@@ -99,6 +101,43 @@ describe('PostgreSQL request contract', () => {
     const saved = await save();
     const claims = await Promise.all(Array.from({ length: 5 }, () => db.query<{ claimed: boolean }>('select public.claim_request_notification($1) as claimed', [saved.request_id])));
     expect(claims.filter((r) => r.rows[0].claimed)).toHaveLength(1);
+  });
+  it.each(['accepted', 'failed', 'unknown'] as const)('persists %s and never notifies an identical retry', async (status) => {
+    const repo: RequestRepository = {
+      async save(input, key, print, rateKey) {
+        const saved = await save(key, rateKey, print, input);
+        return { requestId: saved.request_id, created: saved.created, notification: saved.notification_status as NotificationStatus };
+      },
+      async claimNotification(id) {
+        return (await db.query<{ claimed: boolean }>('select public.claim_request_notification($1) as claimed', [id])).rows[0].claimed;
+      },
+      async finishNotification(id, outcome) {
+        await db.query('select public.finish_request_notification($1,$2)', [id, outcome]);
+      },
+    };
+    let attempts = 0;
+    const provider = { async send(): Promise<NotificationOutcome> { attempts++; return { status, durationMs: 1, timedOut: false }; } };
+    const key = randomUUID(); const bucket = rate();
+    const first = await saveRequest(repo, provider, syntheticRequest, key, bucket, () => {});
+    const replay = await saveRequest(repo, provider, syntheticRequest, key, bucket, () => {});
+    expect(replay).toEqual(first);
+    expect(first.notification).toBe(status);
+    expect(attempts).toBe(1);
+    expect((await db.query('select count(*)::int as count from public.consents where request_id=$1', [first.requestId])).rows).toEqual([{ count: 1 }]);
+    await expect(db.query('select public.finish_request_notification($1,$2)', [first.requestId, 'failed'])).rejects.toThrow('NOTIFICATION_STATE_CONFLICT');
+  });
+  it('keeps a claimed notification unretryable after a status-write failure', async () => {
+    const saved = await save();
+    await db.query('select public.claim_request_notification($1)', [saved.request_id]);
+    // Simulate a failed finish transaction; do not undo the provider claim.
+    await expect(db.query('select public.finish_request_notification($1,$2)', [saved.request_id, 'bad'])).rejects.toThrow('INVALID_STATUS');
+    expect((await db.query('select public.claim_request_notification($1) as claimed', [saved.request_id])).rows).toEqual([{ claimed: false }]);
+  });
+  it('preserves legacy sent status without inventing inbox delivery', async () => {
+    const key = randomUUID(); const saved = await save(key);
+    await db.query('select public.claim_request_notification($1)', [saved.request_id]);
+    await db.query('select public.finish_request_notification($1,$2)', [saved.request_id, 'sent']);
+    expect(await save(key)).toMatchObject({ created: false, notification_status: 'sent' });
   });
   it('deleting a request removes the consent', async () => {
     const saved = await save();

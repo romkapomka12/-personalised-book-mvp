@@ -6,7 +6,7 @@ type RequestRow = {
   status: 'new' | 'reviewing' | 'waiting' | 'in_progress' | 'preview_sent' | 'completed' | 'cancelled';
   email: string; parent_name: string; child_name: string; child_age: number;
   book_language: 'uk' | 'en'; book_theme: 'space' | 'forest' | 'dinosaurs'; child_interests: string;
-  notification_status: 'pending' | 'sending' | 'sent' | 'failed';
+  notification_status: 'pending' | 'sending' | 'sent' | 'accepted' | 'failed' | 'unknown';
   notification_attempted_at: string | null; notification_finished_at: string | null;
 };
 type ConsentRow = { id: string; request_id: string; policy_version: string; accepted_at: string; purpose: 'request_review' };
