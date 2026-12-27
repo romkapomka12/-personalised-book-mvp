@@ -25,7 +25,7 @@ Local main was fast-forwarded without reset to `origin/main`, both `7ca8d0554442
 | v0.5.0 — Foundation & Migration | `7c128a117ad876b157642d92a4dd709b30bacac2` |
 | v0.5.1 — Stabilization & Release | `7ca8d0554442f9b0df8a87df192cffcd6e142b75` |
 
-All three commits exist in the verified ancestry. Existing local v0.4 was retained; v0.5.0/v0.5.1 were created as annotated tags. Remote tags were absent on initial inspection. Native push was blocked by missing Git credentials in this agent process; publication requires the owner's Git sign-in. Do not claim publication until `git ls-remote --tags origin` confirms the dereferenced commit targets. [GitHub Tags](https://github.com/romkapomka12/-personalised-book-mvp/tags). No GitHub Releases created, no forced updates.
+All three commits exist in the verified ancestry. Existing local v0.4 was retained; v0.5.0/v0.5.1 were created as annotated tags. Remote tags were absent initially; native push was blocked by missing Git credentials. The owner subsequently configured sign-in. Agent rechecked all three remote annotated tags and their dereferenced commit SHA values against the table above: exact match. Repeating the explicit three-tag push succeeded with `Everything up-to-date`; no tag was overwritten. **Publication verified.** [GitHub Tags](https://github.com/romkapomka12/-personalised-book-mvp/tags). No GitHub Releases created, no forced updates.
 
 ## Resolved incidents and remaining limitations
 
@@ -33,7 +33,7 @@ All three commits exist in the verified ancestry. Existing local v0.4 was retain
 - Production stayed at old 4137684 because automatic main deployment was explicitly disabled in vercel.json. PR #3 removed that override; automatic main deployment is now verified.
 - Historical notification `failed` despite actual inbox receipt led to accepted/failed/unknown classification and the approved fourth DEV migration. The precise old transport cause and full historical runtime-log audit remain unproven. No email retry was used to manufacture evidence.
 - Legacy Pages returned 404 in earlier probes. This does not prevent the now-verified Vercel Production release; final Pages retirement is deferred to a separate owner decision.
-- Release functionality is closed. Tag publication is a separate remaining operational item until remote verification succeeds; documentation PR still needs owner review/Merge.
+- Release functionality and approved tag publication are complete. Documentation PR #4 still needs owner review/Merge; the agent does not merge it.
 
 ## Next sprint
 

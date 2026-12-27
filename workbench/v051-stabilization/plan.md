@@ -1,6 +1,6 @@
 # v0.5.1 — Stabilization & Release
 
-Status: IN_PROGRESS
+Status: DONE
 
 - [x] Fetch origin, confirm PR #1 merge 7c128a1 and tested head 4efd7c6.
 - [x] Branch from origin/main; preserve old branches and cherry-pick missing tooling/DEV-health/verification documentation without duplicate code.
@@ -21,6 +21,6 @@ Status: IN_PROGRESS
 - [x] Verify automatic Production at 7ca8d05 and preserve old 4137684; homepage 200/API 503, no manual deployment.
 - [x] Fast-forward main to origin/main; preserve local branches/documents and application version.
 - [x] Prepare approved annotated tags and verify ancestry/targets.
-- [ ] Publish only approved tags after owner Git sign-in; verify dereferenced remote commits.
+- [x] Verify all three approved remote annotated tags and dereferenced commit targets after owner Git sign-in; explicit push succeeded Everything up-to-date.
 - [x] Document closure, incidents, deferred environment safeguards and existing Story Engine inventory without new architecture.
-- [ ] Publish small documentation PR; owner review/Merge only.
+- [x] Publish documentation PR #4; owner review/Merge only. Final current-head CI/Preview linked from PR/final handoff.

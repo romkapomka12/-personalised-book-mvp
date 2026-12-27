@@ -10,3 +10,5 @@
 - Release closure: owner merged stabilization and deployment fix. Automatic main Production is expected after approved merges; manual deploy remains prohibited. No release-version bump for documentation.
 - Local Git push still lacks credentials despite owner expectation of VS Code authorization. No token was read or requested; ask owner to sign in in their terminal. Exact annotated tags are prepared without replacement; publication must be verified remotely.
 - Existing full v0.6.0 owner brief is an external attachment, not a completed architecture package. Inventory documents the difference; no new contracts/fixtures/AI calls added.
+
+- Follow-up: owner configured Git sign-in; all three remote annotated tags exactly match approved dereferenced SHA values. Explicit three-tag push succeeded Everything up-to-date. Historical credential blocker is resolved; no forced tag update or Release creation.

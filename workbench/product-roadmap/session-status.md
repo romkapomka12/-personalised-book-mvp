@@ -7,7 +7,7 @@
 ## Current release closure
 
 - Functional v0.5.1 complete: PR #2/#3 merged, final main 7ca8d05, main CI SUCCESS and automatic Production Ready; root 200/API 503. Intake stays false; no paid AI or Production Supabase. GitHub Pages is legacy.
-- Local main synchronized. Three approved tags prepared; publication awaits owner Git authentication, not a billing/CI issue. Release record: docs/development/release-closure.md.
+- Local main synchronized. All three approved annotated tags published and dereferenced remote targets verified; owner Git sign-in resolved credential blocker. v0.5.1 closure complete; documentation PR #4 awaits owner review/Merge. Release record: docs/development/release-closure.md.
 - Deferred environment separation and launch safeguards added to docs/product/backlog.md. v0.6 material inventory: docs/product/story-engine-inventory.md; architecture review/new task required, no implementation or new architecture.
 
 ## Earlier final release checkpoint

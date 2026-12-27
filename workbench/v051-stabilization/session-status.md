@@ -1,7 +1,7 @@
 # Session Status
 
 - Workstream: v051-stabilization
-- Status: IN_PROGRESS
+- Status: DONE
 - Last Updated: 2026-12-27
 
 ## Release closure - current checkpoint
@@ -10,9 +10,9 @@
 - Local main fast-forwarded to origin/main 7ca8d0554442f9b0df8a87df192cffcd6e142b75; no reset/force/branch deletion. Current closure work on docs/v0.5.1-release-closure.
 - Automatic Production dpl_CcD9uPtJtgykDTzTqcc3UWQcQhqY Ready at exact main SHA; project-zuadn.vercel.app root 200/API 503/noindex, eight referenced client scripts without sensitive matches. Old Production preserved. Cause of previous missing main deployments: explicit deploymentEnabled.main=false removed by owner-approved PR #3.
 - Application version stays 0.5.1; no Production Supabase, paid AI or enabled intake. DEV security/history results unchanged from verified migration checkpoint below; no new hosted changes.
-- All three approved annotated tags prepared at exact commits. Initial remote tags absent. Native publication failed because this agent's Git credential helper lacks available credentials; owner asked to complete Git sign-in/push. Remote publication not claimed yet. See docs/development/release-closure.md.
+- All three approved annotated tags are published and remotely verified: v0.4 -> 27ed24f, v0.5.0 -> 7c128a1, v0.5.1 -> 7ca8d05 (full SHA in release-closure.md). Initial credential failure resolved after owner sign-in; repeated explicit push succeeded Everything up-to-date. No overwrite, extra tags or GitHub Releases.
 - Environment separation and related safeguards documented as deferred backlog only. Existing Story Engine inventory published with this documentation branch; full architecture package does not exist, owner brief remains local. No v0.6 design/implementation or develop branch created.
-- Functional v0.5.1 is complete. Operational closure awaits tag publication and owner review of the documentation PR; final PR/check links recorded in handoff.
+- v0.5.1 release closure and tag publication complete. Documentation PR #4 is open for owner review/Merge. Previous documentation head a4bd1be passed CI 52168771049 and Preview; this tag-status checkpoint requires its own current-head CI/Preview, linked from PR #4/final handoff.
 
 ## Final release preparation - historical checkpoint
 
@@ -49,4 +49,4 @@
 
 ## NEXT STEP
 
-Complete owner Git authentication and verify the three approved remote tag targets, then hand off the documentation PR for owner review.
+Owner reviews documentation PR #4 after successful current-head checks; await the separate v0.6 architecture review task.
