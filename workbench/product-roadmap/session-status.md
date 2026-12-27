@@ -4,7 +4,13 @@
 - Status: IN_PROGRESS
 - Last Updated: 2026-12-27
 
-## Current final release checkpoint
+## Current release closure
+
+- Functional v0.5.1 complete: PR #2/#3 merged, final main 7ca8d05, main CI SUCCESS and automatic Production Ready; root 200/API 503. Intake stays false; no paid AI or Production Supabase. GitHub Pages is legacy.
+- Local main synchronized. Three approved tags prepared; publication awaits owner Git authentication, not a billing/CI issue. Release record: docs/development/release-closure.md.
+- Deferred environment separation and launch safeguards added to docs/product/backlog.md. v0.6 material inventory: docs/product/story-engine-inventory.md; architecture review/new task required, no implementation or new architecture.
+
+## Earlier final release checkpoint
 
 - v0.5.1: owner-approved fourth DEV migration applied 2026-12-27; local/remote history 4/4, Development/Preview 8/8, Security Advisor no WARN/ERROR. accepted/unknown/legacy sent supported, auto-RLS and DEV health preserved. Intake false; no new requests/email. Evidence: docs/development/notification-migration-verification.md.
 - Billing blocker closed. Final current-head CI/Preview and Ready for Review handoff tracked in active v051 checkpoint/PR #2. Owner handles final Merge and main CI/automatic Production; Story Engine begins only after release confirmation/new instruction. Historical blockers below are superseded, not active.

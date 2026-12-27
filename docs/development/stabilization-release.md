@@ -1,5 +1,8 @@
 # v0.5.1 — Stabilization & Release
 
+> Release closure supersedes pending-review/deployment statements below: owner merged PR #2 and #3; main 7ca8d0554442f9b0df8a87df192cffcd6e142b75 has successful CI and automatic Ready Vercel Production. Existing old Production preserved. Intake false. [Final release record and tag publication status](release-closure.md). Earlier sections retain incident history.
+
+
 2026-12-27: PR #1 merged by owner at `7c128a117ad876b157642d92a4dd709b30bacac2` (11:16:41 UTC). Tested foundation head: `4efd7c64de1cf728b246e0a48a0a141b80bbaa34`. New branch `fix/v0.5.1-stabilization` starts at origin/main. Missing local commits 6489fa0/a607770/1d5f184 were cherry-picked in dependency order (new local identities 957e5d0/c492158/5b222ab); no reset, force push, old-branch deletion or duplicated app code.
 
 ## Final DEV migration checkpoint

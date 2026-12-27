@@ -57,3 +57,7 @@ CLI створив UTC-версію `20261219231519`, яка сортуєтьс�
 ## DEV checkpoint 2026-12-27
 
 Четверту погоджену міграцію `20261227112303_notification_outcomes.sql` застосовано лише до `uqdrvwcthcksoplqmdji`; local/remote 4/4, Development/Preview 8/8, Advisor без WARN/ERROR. `REQUESTS_ENABLED=false` в обох середовищах. Нових змінних чи секретів не додано; Production не змінено. [Докази та відновлення](notification-migration-verification.md).
+
+## Release hosting checkpoint
+
+PR #3 restored automatic Production from main at 7ca8d0554442f9b0df8a87df192cffcd6e142b75. Vercel is primary hosting, intake remains disabled. Supabase uqdrvwcthcksoplqmdji is still DEV; no separate Production database or full Staging isolation exists. Separation is deferred until before customer data/commercial launch/payments: [backlog](../product/backlog.md). Do not create develop, change settings or add credentials in response to this documentation.

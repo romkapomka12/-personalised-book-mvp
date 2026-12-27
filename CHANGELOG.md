@@ -1,6 +1,9 @@
 # Changelog
 
-## 0.5.1 — Unreleased
+## 0.5.1 — 2026-12-27
+
+- Owner merged PR #2 (d9bdd7a) and PR #3 (7ca8d05). PR #3 removed the automatic-main-deployment override; Production Ready at 7ca8d05, root 200/API 503. Previous Production preserved; version stays 0.5.1.
+- Main CI 52152668244 SUCCESS. Release closure, approved tag targets/publication status, deferred environment-separation backlog and existing Story Engine material inventory documented. No v0.6 implementation, paid AI or Production Supabase introduced. See docs/development/release-closure.md for verified tag status.
 
 - Synchronize from merged PR #1 (7c128a1); preserve missing local Unslop, DEV-health and hosted verification documentation.
 - Distinguish provider acceptance, confirmed rejection and unknown notification outcome. Retain the 8s timeout and legacy sent compatibility; do not infer inbox delivery from HTTP 2xx or retry unknown outcomes.

@@ -1,10 +1,20 @@
 # Session Status
 
 - Workstream: v051-stabilization
-- Status: PLAN_REVIEW
+- Status: IN_PROGRESS
 - Last Updated: 2026-12-27
 
-## Final release preparation ? current checkpoint
+## Release closure - current checkpoint
+
+- Owner merged PR #2 d9bdd7a and PR #3 7ca8d05. Agent independently verified both merges, pre-merge CI 52152505881 and main CI 52152668244 SUCCESS.
+- Local main fast-forwarded to origin/main 7ca8d0554442f9b0df8a87df192cffcd6e142b75; no reset/force/branch deletion. Current closure work on docs/v0.5.1-release-closure.
+- Automatic Production dpl_CcD9uPtJtgykDTzTqcc3UWQcQhqY Ready at exact main SHA; project-zuadn.vercel.app root 200/API 503/noindex, eight referenced client scripts without sensitive matches. Old Production preserved. Cause of previous missing main deployments: explicit deploymentEnabled.main=false removed by owner-approved PR #3.
+- Application version stays 0.5.1; no Production Supabase, paid AI or enabled intake. DEV security/history results unchanged from verified migration checkpoint below; no new hosted changes.
+- All three approved annotated tags prepared at exact commits. Initial remote tags absent. Native publication failed because this agent's Git credential helper lacks available credentials; owner asked to complete Git sign-in/push. Remote publication not claimed yet. See docs/development/release-closure.md.
+- Environment separation and related safeguards documented as deferred backlog only. Existing Story Engine inventory published with this documentation branch; full architecture package does not exist, owner brief remains local. No v0.6 design/implementation or develop branch created.
+- Functional v0.5.1 is complete. Operational closure awaits tag publication and owner review of the documentation PR; final PR/check links recorded in handoff.
+
+## Final release preparation - historical checkpoint
 
 - Owner approved only DEV migration 20261227112303. Linked project uqdrvwcthcksoplqmdji verified; exactly one pending migration in dry-run, zero incompatible rows, pre-change metadata saved locally and recovery plan prepared.
 - Applied with --skip-vault; four local/remote migration versions match. Migration bytes unchanged. Hosted CHECK/RPC support accepted/unknown/legacy sent; service-only function access preserved.
@@ -14,7 +24,7 @@
 - Detailed evidence/recovery: docs/development/notification-migration-verification.md. Earlier Draft/local-only approval statements below are historical and superseded by this owner-approved task.
 - Handoff: mark PR #2 Ready for Review after final green CI/Preview; owner handles review/Merge, main CI and automatic Vercel Production check. No merge/tags/manual Production or v0.6 implementation authorized here.
 
-## Progress ? earlier checkpoints
+## Progress - earlier checkpoints
 
 - Current CI restoration checkpoint (2026-12-27): owner fixed payment; agent independently confirmed run 52103388137 attempt 2 SUCCESS at 4c2493b9f4405f13c8395afdcd1e70aeaaa74668, job 161118789658, all verification steps successful. GitHub Billing is CLOSED as an active blocker. Earlier failures below are historical evidence.
 - Updated CI triggers to PRs into main, push main and manual dispatch; concurrency cancels obsolete runs per PR/branch. Contents permission read-only and every existing job step preserved. Published c0716d79504cba5d05b35ecb52f84096f5bf6332: run 52107677940/job 161123141098 independently verified SUCCESS, including every existing check. Current-head success remains required; checkpoint-only updates must pass their own run, recorded in PR #2/final report.
@@ -39,4 +49,4 @@
 
 ## NEXT STEP
 
-Complete current-head CI/Preview verification and Ready for Review handoff, then wait for owner review/Merge and main CI/automatic Production confirmation. Do not merge, tag, sync main or start Story Engine before the subsequent instruction. Intake remains disabled.
+Complete owner Git authentication and verify the three approved remote tag targets, then hand off the documentation PR for owner review.
