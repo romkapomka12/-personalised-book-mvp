@@ -14,6 +14,6 @@ Status: PLAN_REVIEW
 - [x] Verify PR application Preview Ready (c803489), root 200, API 503, noindex, eight referenced JS files without detected sensitive data.
 - [x] Confirm billing restoration: run 52103388137 attempt 2/job 161118789658 successful on 4c2493b; preserve historical failures, remove active billing blocker.
 - [x] Update CI for PR base main, push main, workflow_dispatch and obsolete-run cancellation; preserve read-only permissions/full check set. Require current-head GitHub CI and retain verify:full.
-- [ ] Verify a new successful Application checks after publishing the updated workflow; evidence in PR #2/current-head checks.
+- [x] Verify updated-workflow CI: run 52107677940/job 161123141098 SUCCESS on c0716d7, every existing verification step successful; local verify:full also passed. Final checkpoint-only head must independently remain green in PR #2 before merge.
 - [ ] Owner review of PR #2 and separate decision on local-only hosted migration/release approval; intake remains disabled.
 - [ ] After the next owner-approved merge, verify automatic Vercel Production at the actual merge SHA; preserve Current 4137684 and investigate if absent. Not executable before that merge.
