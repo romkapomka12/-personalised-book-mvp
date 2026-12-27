@@ -2,4 +2,5 @@
 
 - Keep the existing 8s notification timeout; fix outcome classification instead of assuming timeout was the cause. HTTP 2xx means provider acceptance, not delivery. Explicit 4xx (except 408) are rejections; 5xx/408 and transport failures are unknown. No automatic retry; database claim remains authoritative.
 - Add accepted/unknown states while retaining legacy sent. A failed status update returns unknown and logs a separate sanitized event; it does not trigger mail again. Proposed migration remains local pending approval.
-- GitHub Actions is left enabled: owner only considers disabling, and has not instructed a specific workflow-state change. Do not modify global Actions or billing settings.
+- Historical: during the billing incident the workflow was left enabled while the owner considered disabling. On 2026-12-27 the owner fixed payment; agent verified the successful retry (52103388137 attempt 2, job 161118789658). Billing is closed. Keep GitHub Actions as CI and require current-head success; do not modify global Actions/billing or shift tests to Vercel.
+- User explicitly requested main-targeted PR/push/manual triggers and concurrency cancellation with read-only permissions. Full job steps remain unchanged. Manual dispatch/default-branch and automatic Production checks after merge are future verification, not grounds to merge or manually deploy now.

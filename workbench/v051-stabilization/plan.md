@@ -12,4 +12,8 @@ Status: PLAN_REVIEW
 - [x] Update release documentation, provenance and proposed tag targets; final candidate SHA recorded after commit in PR/final report. No tags created.
 - [x] Publish separate stabilization branch and Draft PR #2 after checks; no merge/tags. Connector tree verified byte-for-byte; original local commits preserved in archive/v051-local-tested.
 - [x] Verify PR application Preview Ready (c803489), root 200, API 503, noindex, eight referenced JS files without detected sensitive data.
+- [x] Confirm billing restoration: run 52103388137 attempt 2/job 161118789658 successful on 4c2493b; preserve historical failures, remove active billing blocker.
+- [x] Update CI for PR base main, push main, workflow_dispatch and obsolete-run cancellation; preserve read-only permissions/full check set. Require current-head GitHub CI and retain verify:full.
+- [ ] Verify a new successful Application checks after publishing the updated workflow; evidence in PR #2/current-head checks.
 - [ ] Owner review of PR #2 and separate decision on local-only hosted migration/release approval; intake remains disabled.
+- [ ] After the next owner-approved merge, verify automatic Vercel Production at the actual merge SHA; preserve Current 4137684 and investigate if absent. Not executable before that merge.

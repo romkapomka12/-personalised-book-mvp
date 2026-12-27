@@ -2,6 +2,8 @@
 
 Post-verification update: owner merged PR #1 at `7c128a117ad876b157642d92a4dd709b30bacac2` on 2026-12-27 11:16:41 UTC. The Draft/main restrictions below describe the test-time checkpoint. v0.5.1 investigates outcome classification with mocks only; no repeated email or new hosted request is authorized. Current release state: [stabilization](stabilization-release.md).
 
+CI restoration update (2026-12-27): owner fixed the payment method. Run 52103388137 attempt 2 / job 161118789658 succeeded on 4c2493b, independently verified through GitHub API and step results. Billing is no longer an active blocker. Earlier failures below remain historical evidence; current-head CI success is required before merge.
+
 Checkpoint: 2026-12-27. Status: **approved single-operation hosted test completed; disabled state restored and identified synthetic request/consent deleted**. Notification delivery succeeded despite an adapter failure status; remote CI and log-observation limitations remain below. Approval does not cover unrelated changes.
 
 ## Verified preflight
@@ -76,4 +78,4 @@ The initial runtime-log request was rejected because its one-hour range exceeded
 
 ## Readiness and remaining work
 
-The main hosted request/consent/idempotency/browser privacy lifecycle and actual email receipt are verified. No Story Engine implementation has started. Remote Application checks and incomplete historical runtime-log evidence remain limitations. PR #1 was Draft during testing and was subsequently merged by the owner. v0.5.1 locally corrects notification outcome classification; its proposed migration is not yet hosted. This test did not create Production or activate live intake. See the current stabilization checkpoint before starting v0.6.
+The main hosted request/consent/idempotency/browser privacy lifecycle and actual email receipt are verified. No Story Engine implementation has started. Historical runtime-log evidence remains incomplete; the CI billing blocker was resolved as noted above. PR #1 was Draft during testing and was subsequently merged by the owner. v0.5.1 locally corrects notification outcome classification; its proposed migration is not yet hosted. This test did not create Production or activate live intake. See the current stabilization checkpoint before starting v0.6.

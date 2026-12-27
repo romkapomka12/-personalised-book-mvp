@@ -34,7 +34,7 @@ npx vercel@latest env run --environment development --scope yours-in-story -- np
 
 Без готової серверної конфігурації `REQUESTS_ENABLED=false`; API повертає безпечний 503. Успіх не імітується. Публічні Supabase-клієнти не можуть читати або записувати заявки.
 
-Hosted dev: міграції основи й погоджене виправлення прав `rls_auto_enable()` застосовано 2026-12-20. Після погодженого hosted-тесту 2026-12-27 підтверджено одну заявку/згоду, повтор без дублів, локальність фото та отримання одного листа. Адаптер записав `failed` попри доставку; причина не доведена. Тестові записи й увімкнений Preview видалені, поточний API знову 503. Development/Preview повторно мають 8/8 перевірок доступу й вимкнений intake. CI та повнота runtime-логів залишаються обмеженнями. Деталі — у [hosted verification](docs/development/hosted-verification.md).
+Hosted dev: міграції основи й погоджене виправлення прав `rls_auto_enable()` застосовано 2026-12-20. Після погодженого hosted-тесту 2026-12-27 підтверджено одну заявку/згоду, повтор без дублів, локальність фото та отримання одного листа. Адаптер записав `failed` попри доставку; причина не доведена. Тестові записи й увімкнений Preview видалені, поточний API знову 503. Development/Preview мають 8/8 перевірок доступу й вимкнений intake. Історичні runtime-логи неповні; білінговий блокер CI усунено. Деталі — у [hosted verification](docs/development/hosted-verification.md).
 
 ## Перевірки
 
@@ -52,7 +52,7 @@ npx vercel@latest env run --environment development --scope yours-in-story -- np
 
 Vitest перевіряє SQL-міграції на PostgreSQL/PGlite та серверну логіку. Playwright перевіряє форму й лендінг на desktop/mobile. Для hosted-перевірки використовуємо лише синтетичні дані. Актуальні результати та блокери — у workbench.
 
-GitHub Actions залишено увімкненим; білінгове блокування акаунта власник вирішує окремо. Локальні результати не означають успіх remote CI.
+GitHub Actions відновлено після виправлення способу оплати власником: [Application checks 52103388137](https://github.com/romkapomka12/-personalised-book-mvp/actions/runs/52103388137), attempt 2, SUCCESS на `4c2493b`. Білінг більше не є активним блокером. Перед merge потрібен успішний Application checks саме для актуального head PR; `npm run verify:full` залишається локальною перевіркою. CI запускається для PR у main, push у main та вручну; застарілі запуски одного PR/гілки скасовуються. GitHub Actions — CI, Vercel — розгортання, Supabase — БД, VS Code — розробка.
 
 ## Supabase CLI та MCP
 

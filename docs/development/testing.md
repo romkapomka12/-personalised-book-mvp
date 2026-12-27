@@ -15,6 +15,10 @@ npm run verify:full
 
 PGlite виконує справжній PostgreSQL SQL у пам’яті та застосовує всі міграції лише до тимчасової локальної БД. Docker/акаунт Supabase не потрібні. Це не перевірка hosted PostgREST, реального багатопроцесного PostgreSQL чи мережевої доставки листів. Немає команд db push/reset/pull у verify. Нова міграція v0.5.1 лишається локальною пропозицією.
 
-Перед merge перевірити diff, версії package.json/lockfile, результат `verify:full`, стан PR і Preview із вимкненим intake. Remote Application checks на момент checkpoint не проходять до старту кроків; історична причина — billing lock. Workflow активний і збережений. Власник може окремо вирішити тимчасове вимкнення, без видалення файлу; локальний успіх не означає green GitHub CI. Не купувати CI й не змінювати глобальні налаштування.
+Перед merge перевірити diff, версії package.json/lockfile, результат `verify:full`, стан PR і Preview із вимкненим intake. **Успішний remote Application checks для актуального head PR — обов’язкова частина процесу.** Після кожного push дочекатися саме його результату; попередній успіх іншого SHA не замінює поточну перевірку. Це робоча вимога, а не твердження про налаштований GitHub branch protection.
+
+Історія: billing lock перешкоджав старту runner. Власник виправив спосіб оплати; [run 52103388137](https://github.com/romkapomka12/-personalised-book-mvp/actions/runs/52103388137), attempt 2, на `4c2493b` завершився SUCCESS, job `161118789658`; усі перевірки пройшли. Білінг закритий як блокер; CI не вимикаємо й не переносимо на Vercel.
+
+Workflow: PR із base main; push у main; workflow_dispatch. Ручний запуск стане доступним після потрапляння цієї конфігурації до default branch main. Concurrency `${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}` та cancel-in-progress скасовують застарілі запуски одного PR/гілки, зберігаючи незалежні PR. `permissions: contents: read`; набір перевірок без змін. Автоматичного merge/створення PR та прав запису немає. [GitHub concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
 
 Hosted schema/settings changes, увімкнення intake та тестові листи потребують окремого погодження. Перевірка v0.5 уже підтвердила фактичне отримання одного листа; у v0.5.1 повторних листів не надсилати.

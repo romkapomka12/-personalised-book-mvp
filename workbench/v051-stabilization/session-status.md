@@ -6,6 +6,12 @@
 
 ## Progress
 
+- Current CI restoration checkpoint (2026-12-27): owner fixed payment; agent independently confirmed run 52103388137 attempt 2 SUCCESS at 4c2493b9f4405f13c8395afdcd1e70aeaaa74668, job 161118789658, all verification steps successful. GitHub Billing is CLOSED as an active blocker. Earlier failures below are historical evidence.
+- Updated CI triggers to PRs into main, push main and manual dispatch; concurrency cancels obsolete runs per PR/branch. Contents permission read-only and every existing job step preserved. Current-head remote CI success is required before merge; npm run verify:full retained. Verify the newly published head's run and record its evidence in PR #2/final report.
+- Owner confirmed Production branch main, Current 4137684 and project-zuadn.vercel.app; preserve old Production. After the next owner-approved merge verify automatic Production at the exact merge SHA, investigate if absent, and do not change hosted settings or intake. No merge, hosted migration, paid AI, requests or email authorized here.
+
+## Earlier stabilization evidence (before billing was fixed)
+
 - Git synchronized: PR #1 merged confirmed, stabilization branch based on origin/main; missing local commits preserved via cherry-pick. Old branches untouched.
 - Implemented accepted/failed/unknown outcomes, no-retry behavior, sanitized diagnostics, local-only SQL proposal 20261227112303, guarded verification and regression tests. Legacy sent preserved. Historical exact error cause is not established; no real email repeated.
 - npm run verify:full passed: lint zero warnings, typecheck, 103 unit/PostgreSQL tests, production build, 12 client files/zero sensitive matches and 14 browser tests. Package/lock/root version 0.5.1. No new dependencies.
@@ -20,4 +26,4 @@
 
 ## NEXT STEP
 
-Review Draft PR #2, including the exact local-only migration, before any hosted application or release approval.
+Review PR #2 with successful Application checks on its current head; keep intake disabled and obtain separate approval before any hosted migration or release action.

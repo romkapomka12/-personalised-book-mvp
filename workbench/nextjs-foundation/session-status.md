@@ -7,6 +7,7 @@
 ## Progress
 
 - Superseded by v0.5.1 stabilization on 2026-12-27: owner merged PR #1 at 7c128a117ad876b157642d92a4dd709b30bacac2. Current workstream is workbench/v051-stabilization/, not the historical Draft checkpoint below. Old branches/doc commits preserved; no additional hosted request/email needed.
+- Later resolution: owner fixed GitHub payment on 2026-12-27; run 52103388137 attempt 2 succeeded on 4c2493b with all steps. Billing is no longer an active blocker; earlier failures below are historical only. Current PR-head CI success is now required by the working process.
 
 - Current checkpoint (2026-12-27): owner-approved single hosted UI operation completed. Request 97b9268c-7be2-4c57-95e7-7e20a5a0af8b: HTTP 200, exactly one request/consent, correct data/policy 2026-12-19, exact replay returned same ID with unchanged counts and notification timestamps. Browser photo serialization checks passed. Full evidence: docs/development/hosted-verification.md.
 - Email: exactly one matching Formspree message verified in the confirmed Inbox (Gmail 1a2b7287e76ab2f1, 11:00:13 UTC / 13:00:13 Kyiv). API/database notification status was failed, consistent with the adapter's 8-second timeout but exact cause unproven. No resend or business-logic change; replay did not trigger another notification.
