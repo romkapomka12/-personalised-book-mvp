@@ -1,7 +1,7 @@
 # Session Status
 
 - Workstream: v051-stabilization
-- Status: IN_PROGRESS
+- Status: PLAN_REVIEW
 - Last Updated: 2026-12-27
 
 ## Progress
@@ -12,7 +12,10 @@
 - Existing Ready Production at old 4137684899c7125071739a37ae5b42387cdd301d predates merge; no Production at merge SHA in inspected list. No Supabase application env configured in Production snapshot/project; root 200/API 503/noindex and eight referenced JS files without detected secrets. Foundation Preview likewise 200/503/noindex, eight JS files clean. No new Production/settings changes.
 - Hosted Supabase audit 8/8 and public table access denied; shared flags false. Migration history has three hosted versions plus one pending local proposal. No hosted DDL/history/data/cron changes. Application checks workflow active; existing run attempt 2 failed before steps, historical billing issue documented. No CI disablement or billing changes.
 - Release docs, roadmap, hosted evidence and Unslop provenance updated. Remote tags absent; local v0.4 resolves to 27ed24f40342cca4ecd60a44ff2cf3f6c119fa75; proposed v0.5.0 target is merge 7c128a1. No tag creation/publication.
+- Published Draft PR #2: https://github.com/romkapomka12/-personalised-book-mvp/pull/2 . Native push lacks credentials; connector published c80348927e91cdb522ff63ed844254322f76fe49 with tree 4cfc2fdc422790bfe168f50378f47e003169d7f5 identical to local tested a5f7d63. Original local history preserved in archive/v051-local-tested; current branch tracks origin/fix/v0.5.1-stabilization without reset or force push.
+- Application Preview dpl_CaXhb14dMdcHqb6bMHXwm9ms8yXY at c803489 Ready: https://yours-in-story-hrf0td792-yours-in-story.vercel.app . Root 200/API 503/noindex, eight referenced client JS files with zero sensitive matches. Subsequent checkpoint-only commits do not change the tested application.
+- New PR Application checks run 52102870568 failed with no steps; current failure independently observed, exact provider reason unavailable. No workflow/billing changes or repeat-run loop. Separate SQL approval remains pending; no hosted application/observability execution claimed for new outcome states.
 
 ## NEXT STEP
 
-Publish the verified stabilization branch and open its separate review PR with the pending hosted migration explicitly identified.
+Review Draft PR #2, including the exact local-only migration, before any hosted application or release approval.
