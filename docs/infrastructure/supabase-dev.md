@@ -28,3 +28,7 @@
 - Не вважати health check доказом проходження наскрізного тесту заявки/email. Таблиці застосунку, їхні RLS-політики, request intake й email цим адміністративним оновленням не змінені. Окреме підтвердження hosted-сценарію від 2026-12-27 — у [звіті](../development/hosted-verification.md); `REQUESTS_ENABLED=false` після відновлення.
 
 Схема застосунку: [PostgreSQL](../architecture/database.md). Порядок погодження міграцій: [Development і Preview](../development/environment.md). Актуальний checkpoint: [session-status.md](../../workbench/nextjs-foundation/session-status.md).
+
+## Після четвертої DEV-міграції — 2026-12-27
+
+Read-only перевірка після погодженої міграції підтвердила незмінність auto-RLS, health-структури та активного cron-розкладу. Останній scheduled run успішний (12:17 UTC); `dev_health`: checked_at `2026-12-27T12:17:00.180568+00:00`, tables_found=3, rls_enabled=3, checks=6. Функцію вручну не запускали, об’єкти/права/розклад не змінювали. [Повний звіт](../development/notification-migration-verification.md). Поточний checkpoint: [v051](../../workbench/v051-stabilization/session-status.md).

@@ -53,3 +53,7 @@ CLI створив UTC-версію `20261219231519`, яка сортуєтьс�
 6. Лише після окремого погодження виконати deployment-scoped hosted-тест за наведеним планом; очищення потребує погодження точних синтетичних записів. Спільні Development/Preview прапорці й Production не вмикати.
 
 Перша міграція атомарно зберігає заявку й згоду та обмежує частоту; друга явно задає schema/table/function GRANT, три restrictive deny-політики для anon/authenticated і server-only аудит. Server role має BYPASSRLS; публічні клієнти не отримують привілейований ключ.
+
+## DEV checkpoint 2026-12-27
+
+Четверту погоджену міграцію `20261227112303_notification_outcomes.sql` застосовано лише до `uqdrvwcthcksoplqmdji`; local/remote 4/4, Development/Preview 8/8, Advisor без WARN/ERROR. `REQUESTS_ENABLED=false` в обох середовищах. Нових змінних чи секретів не додано; Production не змінено. [Докази та відновлення](notification-migration-verification.md).

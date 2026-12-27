@@ -24,7 +24,7 @@ RLS увімкнено на всіх таблицях, доступ для PUBLI
 
 ## Зовнішня DEV-only інфраструктура
 
-v0.5.1: локальна, ще НЕ застосована hosted міграція `20261227112303_notification_outcomes.sql` додає accepted/unknown зі збереженням legacy sent та захищеним finish RPC. Дані не переписуються; hosted лишається на трьох погоджених міграціях. [Необхідність і план погодження](notification-outcomes.md).
+v0.5.1: погоджену `20261227112303_notification_outcomes.sql` застосовано до DEV 2026-12-27. Вона додає accepted/unknown зі збереженням legacy sent та захищеним finish RPC; дані не переписані. Чотири local/remote версії збігаються, Development/Preview 8/8, Security Advisor без WARN/ERROR. [Перевірка та відновлення](../development/notification-migration-verification.md).
 
 Власник повідомив 2026-12-26 про налаштований адміністратором через SQL Editor health check: `pg_cron`, `yis_ops`, `yis_ops.dev_health`, `yis_ops.check_dev_health()` і cron job `yis-dev-health` з розкладом `17 */6 * * *` UTC. Завдання періодично перевіряє development-базу та RLS трьох таблиць заявок; успішний тест підтверджено власником, не повторено агентом.
 

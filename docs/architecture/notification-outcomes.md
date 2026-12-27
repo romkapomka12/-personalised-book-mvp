@@ -16,8 +16,8 @@
 
 Логи: JSON allowlist `correlation_id` (ID заявки), `provider`, `duration_ms`, `http_status`, `error_category`, `timeout`, `operation_status`. Zod відкидає додаткові поля та недопустимі значення. Немає email/імен/фото/назв/blob URL/body/ключів/headers/повного Formspree URL/raw response/raw exception. Недоступний diagnostic writer не ламає збережену заявку. Тести перевіряють це на синтетичних чутливих значеннях.
 
-## Міграція — лише пропозиція
+## Міграція — застосована до DEV
 
 `supabase/migrations/20261227112303_notification_outcomes.sql` створена CLI. Додає accepted/unknown у CHECK без переписування існуючих даних; оновлює finish RPC, зберігаючи legacy sent; відхиляє NULL/невалідні статуси й завершення не-sending рядків. Явно повторює service_role GRANT та заборону browser access; наявні restrictive RLS-політики, schema grants та yis_ops/cron не змінює.
 
-Перевірено локально через PGlite. **Не застосовано hosted**, migration history не змінено. Перед застосуванням потрібні показ SQL, явне погодження, read-only звірка remote head/history, dry-run з рівно цією міграцією і контроль доступів після погодженого застосування. До цього intake лишається false. Див. [порядок міграцій](../development/environment.md) і [DEV inventory](../infrastructure/supabase-dev.md).
+Після явного погодження власника застосовано до DEV 2026-12-27: dry-run містив лише цю міграцію, несумісних рядків не було, історія тепер 4/4. Development/Preview — 8/8; Security Advisor без WARN/ERROR. Hosted CHECK/RPC підтримують accepted/unknown/legacy sent, локальні PostgreSQL-тести — 18/18. Нових hosted-заявок чи email не створювали; intake false. [Докази й план відновлення](../development/notification-migration-verification.md). Початковий proposal-коментар у SQL історичний; застосований файл не змінюємо.

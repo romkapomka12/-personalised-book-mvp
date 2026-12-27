@@ -15,5 +15,7 @@ Status: PLAN_REVIEW
 - [x] Confirm billing restoration: run 52103388137 attempt 2/job 161118789658 successful on 4c2493b; preserve historical failures, remove active billing blocker.
 - [x] Update CI for PR base main, push main, workflow_dispatch and obsolete-run cancellation; preserve read-only permissions/full check set. Require current-head GitHub CI and retain verify:full.
 - [x] Verify updated-workflow CI: run 52107677940/job 161123141098 SUCCESS on c0716d7, every existing verification step successful; local verify:full also passed. Final checkpoint-only head must independently remain green in PR #2 before merge.
-- [ ] Owner review of PR #2 and separate decision on local-only hosted migration/release approval; intake remains disabled.
+- [x] Owner approved only 20261227112303 in DEV; exact dry-run, data/rights checks and recovery plan completed. Applied; four histories match, Development/Preview 8/8, Advisor clean, auto-RLS/health preserved. Intake false, no requests/email.
+- [ ] Verify final publication CI/Preview, mark PR #2 Ready for Review and hand off to owner. Final evidence in PR #2/final report.
+- [ ] Owner final review/Merge, main CI and automatic Production confirmation; separate tag approval afterward.
 - [ ] After the next owner-approved merge, verify automatic Vercel Production at the actual merge SHA; preserve Current 4137684 and investigate if absent. Not executable before that merge.

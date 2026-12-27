@@ -5,7 +5,7 @@
 | v0.3 | Email MVP | Завершено |
 | v0.4 | Formspree + Google Sheets, локальні фото | Доставку підтверджено власником; тег v0.4 |
 | v0.5 | Foundation & Migration: Next.js, API, Supabase, Vercel Preview, CI | PR №1 merged, hosted-сценарій перевірено |
-| v0.5.1 | Stabilization & Release | Стани сповіщень, діагностика, локальні перевірки й окремий release PR; hosted-міграція очікує погодження |
+| v0.5.1 | Stabilization & Release | DEV-міграція застосована, історія 4/4, доступи 8/8, Advisor чистий; фінальний CI/Preview та Ready for Review, далі Merge власником |
 | v0.6 | Story Engine | Наступний |
 | v0.7 | Character Studio | Після v0.6 |
 | v0.8 | Book Editor & Preview | Після v0.7 |

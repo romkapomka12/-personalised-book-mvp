@@ -4,7 +4,17 @@
 - Status: PLAN_REVIEW
 - Last Updated: 2026-12-27
 
-## Progress
+## Final release preparation ? current checkpoint
+
+- Owner approved only DEV migration 20261227112303. Linked project uqdrvwcthcksoplqmdji verified; exactly one pending migration in dry-run, zero incompatible rows, pre-change metadata saved locally and recovery plan prepared.
+- Applied with --skip-vault; four local/remote migration versions match. Migration bytes unchanged. Hosted CHECK/RPC support accepted/unknown/legacy sent; service-only function access preserved.
+- Post-migration Development 8/8 and Preview 8/8; browser tables denied, REQUESTS_ENABLED=false in both. Security Advisor no WARN/ERROR. No request creation, email, environment activation or Production changes.
+- Auto-RLS definition/ACL and enabled ensure_rls preserved; all three restrictive policies unchanged. DEV cron active at 17 */6 * * * UTC; latest run succeeded at 2026-12-27 12:17 UTC. dev_health reports tables_found=3, rls_enabled=3, checks=6. No health function invocation or edits.
+- Local npm run test:db repeated: 18/18 pass, including new outcomes, legacy sent and auto-RLS. Prior verify:full: lint/typecheck/build, 103 unit/PostgreSQL and 14 browser tests pass. Full current-head remote CI and Preview required before Ready for Review; exact final results go in PR #2/final report.
+- Detailed evidence/recovery: docs/development/notification-migration-verification.md. Earlier Draft/local-only approval statements below are historical and superseded by this owner-approved task.
+- Handoff: mark PR #2 Ready for Review after final green CI/Preview; owner handles review/Merge, main CI and automatic Vercel Production check. No merge/tags/manual Production or v0.6 implementation authorized here.
+
+## Progress ? earlier checkpoints
 
 - Current CI restoration checkpoint (2026-12-27): owner fixed payment; agent independently confirmed run 52103388137 attempt 2 SUCCESS at 4c2493b9f4405f13c8395afdcd1e70aeaaa74668, job 161118789658, all verification steps successful. GitHub Billing is CLOSED as an active blocker. Earlier failures below are historical evidence.
 - Updated CI triggers to PRs into main, push main and manual dispatch; concurrency cancels obsolete runs per PR/branch. Contents permission read-only and every existing job step preserved. Published c0716d79504cba5d05b35ecb52f84096f5bf6332: run 52107677940/job 161123141098 independently verified SUCCESS, including every existing check. Current-head success remains required; checkpoint-only updates must pass their own run, recorded in PR #2/final report.
@@ -29,4 +39,4 @@
 
 ## NEXT STEP
 
-Review PR #2 with successful Application checks on its current head; keep intake disabled and obtain separate approval before any hosted migration or release action.
+Complete current-head CI/Preview verification and Ready for Review handoff, then wait for owner review/Merge and main CI/automatic Production confirmation. Do not merge, tag, sync main or start Story Engine before the subsequent instruction. Intake remains disabled.

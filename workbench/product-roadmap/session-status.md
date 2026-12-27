@@ -4,6 +4,11 @@
 - Status: IN_PROGRESS
 - Last Updated: 2026-12-27
 
+## Current final release checkpoint
+
+- v0.5.1: owner-approved fourth DEV migration applied 2026-12-27; local/remote history 4/4, Development/Preview 8/8, Security Advisor no WARN/ERROR. accepted/unknown/legacy sent supported, auto-RLS and DEV health preserved. Intake false; no new requests/email. Evidence: docs/development/notification-migration-verification.md.
+- Billing blocker closed. Final current-head CI/Preview and Ready for Review handoff tracked in active v051 checkpoint/PR #2. Owner handles final Merge and main CI/automatic Production; Story Engine begins only after release confirmation/new instruction. Historical blockers below are superseded, not active.
+
 ## Progress
 
 - Current stabilization: PR #1 merged at 7c128a1; v0.5.1 active on fix/v0.5.1-stabilization, workbench/v051-stabilization/. Minimal stack and separate feature branches/PRs agreed; Story Engine follows with Mock Provider. No Story Engine code, paid services or redesign added. Historical v0.5 evidence below is preserved.

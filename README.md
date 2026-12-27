@@ -10,7 +10,7 @@
 - Серверний API заявок, ідемпотентність, транзакційні requests/consents, спільний rate limit, Formspree-адаптер.
 - Browser/SSR-клієнти Supabase з publishable key та окремий привілейований серверний запис. Вхід покупців ще не реалізовано.
 - SQL-міграції, явні GRANT, RLS deny-політики для браузерних ролей і server-only аудит доступів.
-- v0.5.1: provider accepted / confirmed failure / unknown outcome, структурована діагностика без персональних даних і без автоматичного retry. Нова SQL-міграція підготовлена локально, **ще не застосована hosted**; public intake залишається вимкненим.
+- v0.5.1: provider accepted / confirmed failure / unknown outcome, структурована діагностика без персональних даних і без автоматичного retry. Четверту SQL-міграцію погоджено й застосовано до DEV 2026-12-27; історія 4/4, доступи Development/Preview 8/8, Security Advisor без WARN/ERROR. Public intake вимкнений. [Звіт міграції](docs/development/notification-migration-verification.md).
 
 Мінімальний стек: Next.js, Vercel, Supabase, GitHub. Без VPS, Python backend, Redis, платного CI та AI API. Кожна функція — окрема гілка й перевірений PR у main; Story Engine почнеться з Mock Provider після стабілізації.
 
