@@ -32,6 +32,8 @@ No tags created/published by this sprint. A future merge SHA cannot be supplied 
 
 ## Remaining release gates
 
+Final external availability probe: `https://romkapomka12.github.io/-personalised-book-mvp/` returned **HTTP 404** on 2026-12-27. This is the canonical historical Pages URL from the repository workbench, not a newly invented address. Pages configuration/files were not changed in this sprint; the cause is not established. Preserve the owner's no-Pages-changes restriction and report this as an additional release/availability blocker for owner investigation. Old successful deploy runs are not evidence of current availability. Vercel Production target remains the same old deployment; no production promotion occurred.
+
 `npm run verify:full` passed: lint with no warnings, typecheck, 103 unit/PostgreSQL tests, production build, 12 client artifacts with zero sensitive matches, 14 desktop/mobile Playwright tests. The latest tested application has no new dependencies; package/lock/root versions all 0.5.1. `git diff 4efd7c6 origin/main` is empty, confirming the merged foundation tree matches the hosted-tested tree. `git ls-remote --tags origin` returned no remote tags at this checkpoint.
 
 Local verification and reviewable PR are the current scope. Before enabling any hosted intake, separately approve/apply only the proposed migration after dry-run and verify the deployed application/schema together. Production stays disabled. Remote CI/account handling is owner-controlled; historical runtime-log audit cannot be reconstructed by local tests. Story Engine can proceed in its own branch with Mock Provider after stabilization review; no AI spend needed.

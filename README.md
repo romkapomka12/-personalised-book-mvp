@@ -16,6 +16,8 @@
 
 Hosted dev: Vercel `yours-in-story/yours-in-story-dev`, Supabase `uqdrvwcthcksoplqmdji` (eu-central-1). Проєкти не відтворюємо. GitHub Pages лишається чинним legacy-сайтом. Виявлено старе Vercel Production `4137684` (до merge), Ready, без Supabase-конфігурації та з API 503; новий Production не запускали. [Деталі середовищ](docs/development/stabilization-release.md).
 
+Поточна зовнішня перевірка 2026-12-27: історична адреса GitHub Pages `https://romkapomka12.github.io/-personalised-book-mvp/` повертає **404**. Налаштування Pages у цьому спринті не змінювали; причина ще не встановлена, потрібна окрема перевірка власником. Наявність старих HTML-файлів і успішного історичного deploy не доводить поточну доступність сайту.
+
 [Vercel Preview](https://yours-in-story-22kt9pkvg-yours-in-story.vercel.app) — тимчасовий інтерфейс; потрібен вхід у Vercel. Розгортання відповідає head PR `4efd7c6`. Приймання заявок вимкнене: HTTP 503 повторно підтверджено 2026-12-27. Історичні HTTP-перевірки головної/приватності/redirect/robots пройшли. [Desktop](docs/design/temporary-desktop.png) · [Mobile](docs/design/temporary-mobile.png).
 
 ## Запуск

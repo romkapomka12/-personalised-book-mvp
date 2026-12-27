@@ -15,6 +15,8 @@
 - Published Draft PR #2: https://github.com/romkapomka12/-personalised-book-mvp/pull/2 . Native push lacks credentials; connector published c80348927e91cdb522ff63ed844254322f76fe49 with tree 4cfc2fdc422790bfe168f50378f47e003169d7f5 identical to local tested a5f7d63. Original local history preserved in archive/v051-local-tested; current branch tracks origin/fix/v0.5.1-stabilization without reset or force push.
 - Application Preview dpl_CaXhb14dMdcHqb6bMHXwm9ms8yXY at c803489 Ready: https://yours-in-story-hrf0td792-yours-in-story.vercel.app . Root 200/API 503/noindex, eight referenced client JS files with zero sensitive matches. Subsequent checkpoint-only commits do not change the tested application.
 - New PR Application checks run 52102870568 failed with no steps; current failure independently observed, exact provider reason unavailable. No workflow/billing changes or repeat-run loop. Separate SQL approval remains pending; no hosted application/observability execution claimed for new outcome states.
+- Final checkpoint-inclusive PR head 7acca3c481005ac5256b183880284525ef0144a9 produced Ready Preview dpl_2LKr1JpUmYDoLk8D7tExBnJzerjB (https://yours-in-story-mac7kw74g-yours-in-story.vercel.app); application unchanged from tested c803489. Vercel Production target independently remains dpl_4bGMH2vWqqRqjh7Zm21U7BoUmjaE.
+- Additional external blocker: historical GitHub Pages URL https://romkapomka12.github.io/-personalised-book-mvp/ currently returns 404. Cause unproven; no Pages configuration/files changed. Report to owner rather than violating the explicit no-Pages-changes restriction. Historical successful deploys do not prove current availability.
 
 ## NEXT STEP
 
