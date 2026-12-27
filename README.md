@@ -1,6 +1,6 @@
 # Yours in Story
 
-Персоналізовані дитячі книги. **v0.5.1 — Stabilization & Release**, гілка `fix/v0.5.1-stabilization`. [PR №1](https://github.com/romkapomka12/-personalised-book-mvp/pull/1) merged у main: `7c128a117ad876b157642d92a4dd709b30bacac2`.
+Персоналізовані дитячі книги. **v0.5.1 — Stabilization & Release завершено функціонально**: PR №1, №2 та №3 merged. Релізний SHA `7ca8d0554442f9b0df8a87df192cffcd6e142b75`, версія 0.5.1. [Production](https://project-zuadn.vercel.app): сторінка 200, API 503 — приймання заявок вимкнене. [Закриття релізу й стан тегів](docs/development/release-closure.md).
 
 ## Реалізовано
 
@@ -14,7 +14,7 @@
 
 Мінімальний стек: Next.js, Vercel, Supabase, GitHub. Без VPS, Python backend, Redis, платного CI та AI API. Кожна функція — окрема гілка й перевірений PR у main; Story Engine почнеться з Mock Provider після стабілізації.
 
-Hosted dev: Vercel `yours-in-story/yours-in-story-dev`, Supabase `uqdrvwcthcksoplqmdji` (eu-central-1). Проєкти не відтворюємо. GitHub Pages лишається чинним legacy-сайтом. Виявлено старе Vercel Production `4137684` (до merge), Ready, без Supabase-конфігурації та з API 503; новий Production не запускали. [Деталі середовищ](docs/development/stabilization-release.md).
+Vercel `yours-in-story/yours-in-story-dev`, Supabase DEV `uqdrvwcthcksoplqmdji` (eu-central-1). PR №3 відновив автоматичні Production deployments із main; Ready deployment відповідає релізному SHA. Старий Production `4137684` збережено. GitHub Pages — legacy, не основний хостинг. Окремої Production Supabase ще немає; повне розділення середовищ — [Backlog / Deferred](docs/product/backlog.md).
 
 Поточна зовнішня перевірка 2026-12-27: історична адреса GitHub Pages `https://romkapomka12.github.io/-personalised-book-mvp/` повертає **404**. Налаштування Pages у цьому спринті не змінювали; причина ще не встановлена, потрібна окрема перевірка власником. Наявність старих HTML-файлів і успішного історичного deploy не доводить поточну доступність сайту.
 
@@ -69,7 +69,10 @@ CLI зафіксовано в devDependencies. Каталог міграцій �
 - [Підключення hosted dev](docs/development/setup.md)
 - [Змінні середовища](docs/development/environment.md)
 - [Архітектура/API](docs/architecture/overview.md)
-- [Стани сповіщення й SQL-пропозиція](docs/architecture/notification-outcomes.md)
+- [Стани сповіщення й застосована DEV-міграція](docs/architecture/notification-outcomes.md)
+- [Закриття v0.5.1](docs/development/release-closure.md)
+- [Backlog середовищ і процес розробки](docs/product/backlog.md)
+- [Інвентар матеріалів Story Engine](docs/product/story-engine-inventory.md)
 - [Локальна перевірка перед merge](docs/development/testing.md)
 - [Стабілізація та план релізних тегів](docs/development/stabilization-release.md)
 - [База та доступи](docs/architecture/database.md)

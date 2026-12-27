@@ -1,10 +1,20 @@
 # Session Status
 
 - Workstream: v051-stabilization
-- Status: PLAN_REVIEW
+- Status: DONE
 - Last Updated: 2026-12-27
 
-## Final release preparation ? current checkpoint
+## Release closure - current checkpoint
+
+- Owner merged PR #2 d9bdd7a and PR #3 7ca8d05. Agent independently verified both merges, pre-merge CI 52152505881 and main CI 52152668244 SUCCESS.
+- Local main fast-forwarded to origin/main 7ca8d0554442f9b0df8a87df192cffcd6e142b75; no reset/force/branch deletion. Current closure work on docs/v0.5.1-release-closure.
+- Automatic Production dpl_CcD9uPtJtgykDTzTqcc3UWQcQhqY Ready at exact main SHA; project-zuadn.vercel.app root 200/API 503/noindex, eight referenced client scripts without sensitive matches. Old Production preserved. Cause of previous missing main deployments: explicit deploymentEnabled.main=false removed by owner-approved PR #3.
+- Application version stays 0.5.1; no Production Supabase, paid AI or enabled intake. DEV security/history results unchanged from verified migration checkpoint below; no new hosted changes.
+- All three approved annotated tags are published and remotely verified: v0.4 -> 27ed24f, v0.5.0 -> 7c128a1, v0.5.1 -> 7ca8d05 (full SHA in release-closure.md). Initial credential failure resolved after owner sign-in; repeated explicit push succeeded Everything up-to-date. No overwrite, extra tags or GitHub Releases.
+- Environment separation and related safeguards documented as deferred backlog only. Existing Story Engine inventory published with this documentation branch; full architecture package does not exist, owner brief remains local. No v0.6 design/implementation or develop branch created.
+- v0.5.1 release closure and tag publication complete. Documentation PR #4 is open for owner review/Merge. Previous documentation head a4bd1be passed CI 52168771049 and Preview; this tag-status checkpoint requires its own current-head CI/Preview, linked from PR #4/final handoff.
+
+## Final release preparation - historical checkpoint
 
 - Owner approved only DEV migration 20261227112303. Linked project uqdrvwcthcksoplqmdji verified; exactly one pending migration in dry-run, zero incompatible rows, pre-change metadata saved locally and recovery plan prepared.
 - Applied with --skip-vault; four local/remote migration versions match. Migration bytes unchanged. Hosted CHECK/RPC support accepted/unknown/legacy sent; service-only function access preserved.
@@ -14,7 +24,7 @@
 - Detailed evidence/recovery: docs/development/notification-migration-verification.md. Earlier Draft/local-only approval statements below are historical and superseded by this owner-approved task.
 - Handoff: mark PR #2 Ready for Review after final green CI/Preview; owner handles review/Merge, main CI and automatic Vercel Production check. No merge/tags/manual Production or v0.6 implementation authorized here.
 
-## Progress ? earlier checkpoints
+## Progress - earlier checkpoints
 
 - Current CI restoration checkpoint (2026-12-27): owner fixed payment; agent independently confirmed run 52103388137 attempt 2 SUCCESS at 4c2493b9f4405f13c8395afdcd1e70aeaaa74668, job 161118789658, all verification steps successful. GitHub Billing is CLOSED as an active blocker. Earlier failures below are historical evidence.
 - Updated CI triggers to PRs into main, push main and manual dispatch; concurrency cancels obsolete runs per PR/branch. Contents permission read-only and every existing job step preserved. Published c0716d79504cba5d05b35ecb52f84096f5bf6332: run 52107677940/job 161123141098 independently verified SUCCESS, including every existing check. Current-head success remains required; checkpoint-only updates must pass their own run, recorded in PR #2/final report.
@@ -39,4 +49,4 @@
 
 ## NEXT STEP
 
-Complete current-head CI/Preview verification and Ready for Review handoff, then wait for owner review/Merge and main CI/automatic Production confirmation. Do not merge, tag, sync main or start Story Engine before the subsequent instruction. Intake remains disabled.
+Owner reviews documentation PR #4 after successful current-head checks; await the separate v0.6 architecture review task.

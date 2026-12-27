@@ -1,6 +1,6 @@
 # v0.5.1 — Stabilization & Release
 
-Status: PLAN_REVIEW
+Status: DONE
 
 - [x] Fetch origin, confirm PR #1 merge 7c128a1 and tested head 4efd7c6.
 - [x] Branch from origin/main; preserve old branches and cherry-pick missing tooling/DEV-health/verification documentation without duplicate code.
@@ -16,6 +16,11 @@ Status: PLAN_REVIEW
 - [x] Update CI for PR base main, push main, workflow_dispatch and obsolete-run cancellation; preserve read-only permissions/full check set. Require current-head GitHub CI and retain verify:full.
 - [x] Verify updated-workflow CI: run 52107677940/job 161123141098 SUCCESS on c0716d7, every existing verification step successful; local verify:full also passed. Final checkpoint-only head must independently remain green in PR #2 before merge.
 - [x] Owner approved only 20261227112303 in DEV; exact dry-run, data/rights checks and recovery plan completed. Applied; four histories match, Development/Preview 8/8, Advisor clean, auto-RLS/health preserved. Intake false, no requests/email.
-- [ ] Verify final publication CI/Preview, mark PR #2 Ready for Review and hand off to owner. Final evidence in PR #2/final report.
-- [ ] Owner final review/Merge, main CI and automatic Production confirmation; separate tag approval afterward.
-- [ ] After the next owner-approved merge, verify automatic Vercel Production at the actual merge SHA; preserve Current 4137684 and investigate if absent. Not executable before that merge.
+- [x] Final head 1cfca59 CI/Preview passed; PR #2 marked Ready, then owner merged at d9bdd7a.
+- [x] Owner merged PR #3 deployment fix at 7ca8d05; main CI 52152668244 SUCCESS and automatic Production verified. Explicit approval for three exact tags received.
+- [x] Verify automatic Production at 7ca8d05 and preserve old 4137684; homepage 200/API 503, no manual deployment.
+- [x] Fast-forward main to origin/main; preserve local branches/documents and application version.
+- [x] Prepare approved annotated tags and verify ancestry/targets.
+- [x] Verify all three approved remote annotated tags and dereferenced commit targets after owner Git sign-in; explicit push succeeded Everything up-to-date.
+- [x] Document closure, incidents, deferred environment safeguards and existing Story Engine inventory without new architecture.
+- [x] Publish documentation PR #4; owner review/Merge only. Final current-head CI/Preview linked from PR/final handoff.

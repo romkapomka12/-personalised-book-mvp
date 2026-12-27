@@ -5,8 +5,8 @@
 | v0.3 | Email MVP | Завершено |
 | v0.4 | Formspree + Google Sheets, локальні фото | Доставку підтверджено власником; тег v0.4 |
 | v0.5 | Foundation & Migration: Next.js, API, Supabase, Vercel Preview, CI | PR №1 merged, hosted-сценарій перевірено |
-| v0.5.1 | Stabilization & Release | DEV-міграція застосована, історія 4/4, доступи 8/8, Advisor чистий; фінальний CI/Preview та Ready for Review, далі Merge власником |
-| v0.6 | Story Engine | Наступний |
+| v0.5.1 | Stabilization & Release | Функціонально завершено: PR №2/№3 merged, CI main SUCCESS, автоматичний Production на 7ca8d05; intake вимкнений; стан тегів у release closure |
+| v0.6 | Story Engine | Наступний: інвентар матеріалів готовий; архітектурний review і окреме ТЗ перед реалізацією |
 | v0.7 | Character Studio | Після v0.6 |
 | v0.8 | Book Editor & Preview | Після v0.7 |
 | v0.8.5 | Professional UI/UX + Unslop | Окремий спринт |
@@ -38,3 +38,7 @@
 Авторизацію й кабінет плануємо окремо після v0.5. Серверні фото, AI, Workflows, платежі та PDF ще не реалізовані. Ручне виготовлення книг — окремий операційний процес, а не старе визначення v0.5.
 
 Поточний checklist і checkpoint: `workbench/v051-stabilization/`. Цей файл описує напрям і не замінює список виконання. Зберігаємо Next.js/Vercel/Supabase/GitHub без VPS/Python/Redis/платного CI; кожна наступна функція — окрема гілка та перевірений PR у main.
+
+## Deferred release safeguards
+
+[Development / Staging / Production Environment Separation](backlog.md) is Backlog / Deferred, required before real customer data, commercial launch and live payments. See [release closure](../development/release-closure.md) and [existing Story Engine materials](story-engine-inventory.md). No develop branch, extra Supabase project, paid AI or new architecture implemented here.

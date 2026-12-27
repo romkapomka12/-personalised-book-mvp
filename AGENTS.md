@@ -6,15 +6,17 @@ Personalized illustrated gift books. Initial market: Ukraine.
 
 - Explain decisions in Ukrainian; use English identifiers in code.
 - Read `workbench/README.md`, `workbench/ACTIVE`, then the active session status.
-- Use feature branches and Conventional Commits. Keep `main` and GitHub Pages stable.
+- Use feature branches and Conventional Commits. Keep main stable; Vercel Production is primary hosting, GitHub Pages is legacy and must not be changed without owner approval.
 - Update the active plan/status and documentation after meaningful changes.
 - v0.5 is Foundation & Migration; v0.5.1 stabilizes notification outcomes, observability and release workflow. Auth, Story Engine, payments, uploads and PDF are future scope. Keep the minimal Next.js/Vercel/Supabase/GitHub stack; no VPS, Python backend, Redis or paid CI.
 - Owner approved a temporary minimal editorial landing on 2026-12-20. No further design approval is needed for v0.5; final premium redesign is deferred.
 - New work uses a separate branch and reviewed PR into main. Do not merge, switch hosting, publish tags or change Production settings without explicit owner approval.
 - Use the existing Vercel `yours-in-story/yours-in-story-dev` and Supabase `uqdrvwcthcksoplqmdji` (Free, eu-central-1). Do not recreate projects, upgrade plans or deploy Production.
-- Owner merged PR #1 at 7c128a117ad876b157642d92a4dd709b30bacac2. v0.5.1 uses fix/v0.5.1-stabilization and PR #2. GitHub Actions billing lock was resolved by the owner on 2026-12-27; run 52103388137 attempt 2 succeeded on 4c2493b. Successful Application checks on the current PR head are required by the working process before merge; retain local npm run verify:full. Do not disable CI or move tests to Vercel. This process rule does not imply branch protection was configured.
+- Owner merged PR #1 at 7c128a117ad876b157642d92a4dd709b30bacac2, PR #2 at d9bdd7a5851ec18391505d92ada2a9474bdc1172 and PR #3 at 7ca8d0554442f9b0df8a87df192cffcd6e142b75. v0.5.1 functionality is complete; application version stays 0.5.1. GitHub billing blocker resolved; main CI run 52152668244 SUCCESS. Require current-head Application checks and Vercel Preview before owner review/Merge; retain local npm run verify:full for functional changes. This process does not imply configured branch protection.
 - Application checks targets PRs into main, pushes to main and workflow_dispatch; concurrency cancels obsolete runs of the same PR/branch. Keep permissions contents: read and the full existing check set. Do not add repository write permissions, automatic merge or PR creation.
-- Preserve the existing Current Production 4137684 and project-zuadn.vercel.app. After the next owner-approved merge, verify that Vercel automatically deploys the exact main merge SHA and investigate if absent; do not manually deploy Production or change hosted settings without separate approval.
+- PR #3 restored automatic main deployments; Ready Production at 7ca8d05 serves project-zuadn.vercel.app. Preserve previous Production 4137684. Owner-approved main merges automatically deploy Production; verify exact SHA afterward. Do not manually deploy Production or change hosted settings without separate approval.
+- Start feat/*, fix/*, docs/* or chore/* from updated main; local checks, PR, current-head CI, Preview, owner review/Merge, then automatic Production verification. Staging/develop, separate Production Supabase/secrets, branch protection and release promotion are deferred backlog in docs/product/backlog.md; do not implement implicitly. No Production Supabase project exists yet; keep intake disabled.
+- v0.6 preparation is inventory only: docs/product/story-engine-inventory.md. Wait for architecture review and a separate technical task before designing new contracts or implementing Story Engine. No paid AI calls.
 
 ## Engineering
 
