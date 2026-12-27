@@ -1,5 +1,7 @@
 # Story Engine — existing materials inventory
 
+Update 2026-12-28: this inventory records the pre-implementation state. Owner has since approved Studio's four-PR architecture and PR 1 implementation; see [current architecture](../architecture/studio-story-engine.md) and [active workstream](../../workbench/v060-studio/session-status.md). Future Character Engine research remains documentation only.
+
 Inventory only, 2026-12-27. No new architecture, schema contracts, story text, illustrations or v0.6 implementation created in this task. Repository inventory was compared with main `7ca8d0554442f9b0df8a87df192cffcd6e142b75`, tracked local branches and known owner attachments. No untracked repository documents were present; existing local branches were preserved.
 
 ## Already published in GitHub

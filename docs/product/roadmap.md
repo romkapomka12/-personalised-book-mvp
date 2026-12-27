@@ -6,7 +6,7 @@
 | v0.4 | Formspree + Google Sheets, локальні фото | Доставку підтверджено власником; тег v0.4 |
 | v0.5 | Foundation & Migration: Next.js, API, Supabase, Vercel Preview, CI | PR №1 merged, hosted-сценарій перевірено |
 | v0.5.1 | Stabilization & Release | Функціонально завершено: PR №2/№3 merged, CI main SUCCESS, автоматичний Production на 7ca8d05; intake вимкнений; стан тегів у release closure |
-| v0.6 | Story Engine | Наступний: інвентар матеріалів готовий; архітектурний review і окреме ТЗ перед реалізацією |
+| v0.6 | Story Engine / Studio | Реалізацію погоджено: PR 1 domain/content/providers; далі Wizard, Workspace, Reader окремими PR |
 | v0.7 | Character Studio | Після v0.6 |
 | v0.8 | Book Editor & Preview | Після v0.7 |
 | v0.8.5 | Professional UI/UX + Unslop | Окремий спринт |

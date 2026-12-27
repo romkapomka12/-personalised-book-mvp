@@ -4,6 +4,8 @@
 
 ## Реалізовано
 
+Studio v0.6.0: погоджено реалізацію чотирма послідовними PR. Поточний PR додає лише контракти Story Engine, два оригінальні шаблони, Mock/Template Provider та технічні SVG; маршруту `/studio` ще немає. [Архітектура й межі](docs/architecture/studio-story-engine.md) · [редакторський baseline 12 варіантів](tests/fixtures/studio/editorial-review.md) · [майбутній Character Engine](docs/architecture/future-character-engine.md). Версія пакета поки 0.5.1; hosted-середовища не змінювалися.
+
 - Next.js App Router, React, TypeScript strict, Tailwind, React Hook Form і Zod.
 - Погоджений тимчасовий мінімальний лендінг: коротка пропозиція, умовна обкладинка, три кроки, форма, приватність і контакти. Остаточний брендований дизайн відкладено; непідтверджених цін немає.
 - Фото до 10 МБ переглядається лише локально; вміст, назва й object URL не надсилаються.
