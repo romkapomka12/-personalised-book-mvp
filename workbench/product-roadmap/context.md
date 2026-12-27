@@ -1,5 +1,7 @@
 # Context
 
+> Update 2026-12-19: the version sequence below is historical. The approved current roadmap is `docs/product/roadmap.md`; v0.5 now means Foundation & Migration. Manual book production remains a separate operational process. Active execution: `workbench/nextjs-foundation/`.
+
 ## Purpose
 
 This workstream captures the staged product roadmap for turning the current static landing page into a working personalised children's book service.

@@ -1,5 +1,7 @@
 # Plan
 
+> Superseded 2026-12-19 by `workbench/nextjs-foundation/plan.md` and `docs/product/roadmap.md`. The original checklist below is retained as history.
+
 ## Roadmap definition
 
 - [x] Agree staged roadmap from v0.3 to v1.0.

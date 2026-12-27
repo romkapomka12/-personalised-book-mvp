@@ -141,3 +141,16 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Browser validation and local hosting
+playwright-report/
+test-results/
+.vercel/
+.tools/
+*.local
+
+# Supabase CLI connection metadata (may contain local connection details)
+supabase/.temp/
+supabase/.branches/
+.vercel
+.env*
