@@ -8,7 +8,7 @@ Personalized illustrated gift books. Initial market: Ukraine.
 - Read `workbench/README.md`, `workbench/ACTIVE`, then the active session status.
 - Use feature branches and Conventional Commits. Keep main stable; Vercel Production is primary hosting, GitHub Pages is legacy and must not be changed without owner approval.
 - Update the active plan/status and documentation after meaningful changes.
-- v0.5 is Foundation & Migration; v0.5.1 stabilizes notification outcomes, observability and release workflow. Auth, Story Engine, payments, uploads and PDF are future scope. Keep the minimal Next.js/Vercel/Supabase/GitHub stack; no VPS, Python backend, Redis or paid CI.
+- v0.5 is Foundation & Migration; v0.5.1 stabilizes notification outcomes, observability and release workflow. Studio v0.6.0 follows the separately approved sequential plan; Auth, payments, uploads and PDF remain future scope. Keep the minimal Next.js/Vercel/Supabase/GitHub stack; no VPS, Python backend, Redis or paid CI.
 - Owner approved a temporary minimal editorial landing on 2026-12-20. No further design approval is needed for v0.5; final premium redesign is deferred.
 - New work uses a separate branch and reviewed PR into main. Do not merge, switch hosting, publish tags or change Production settings without explicit owner approval.
 - Use the existing Vercel `yours-in-story/yours-in-story-dev` and Supabase `uqdrvwcthcksoplqmdji` (Free, eu-central-1). Do not recreate projects, upgrade plans or deploy Production.
@@ -16,7 +16,7 @@ Personalized illustrated gift books. Initial market: Ukraine.
 - Application checks targets PRs into main, pushes to main and workflow_dispatch; concurrency cancels obsolete runs of the same PR/branch. Keep permissions contents: read and the full existing check set. Do not add repository write permissions, automatic merge or PR creation.
 - PR #3 restored automatic main deployments; Ready Production at 7ca8d05 serves project-zuadn.vercel.app. Preserve previous Production 4137684. Owner-approved main merges automatically deploy Production; verify exact SHA afterward. Do not manually deploy Production or change hosted settings without separate approval.
 - Start feat/*, fix/*, docs/* or chore/* from updated main; local checks, PR, current-head CI, Preview, owner review/Merge, then automatic Production verification. Staging/develop, separate Production Supabase/secrets, branch protection and release promotion are deferred backlog in docs/product/backlog.md; do not implement implicitly. No Production Supabase project exists yet; keep intake disabled.
-- v0.6 preparation is inventory only: docs/product/story-engine-inventory.md. Wait for architecture review and a separate technical task before designing new contracts or implementing Story Engine. No paid AI calls.
+- Owner approved Studio v0.6.0 implementation on 2026-12-28 after PR #4 merged at 96147e7. Active workstream v060-studio: four sequential PRs, starting with domain/content/providers only. Follow workbench/v060-studio/plan.md; owner merges each before the next starts. No paid AI, hosted changes or new dependencies. Future Character Engine and generation economics remain documentation only.
 
 ## Engineering
 
