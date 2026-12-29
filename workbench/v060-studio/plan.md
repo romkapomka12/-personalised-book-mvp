@@ -10,7 +10,8 @@ Owner approved implementation on 2026-12-28. Four sequential PRs; owner merges e
 - [x] PR 1: original Ukrainian shared scene blocks with cast/age variants, 27 original technical SVGs; materialize all 12 cases for owner editorial review (approval pending).
 - [x] PR 1: malformed output, unknown layout/version/reference, cancellation, pagination, gender/cast/name and deterministic Mock tests; 49 new tests.
 - [x] PR 1: document Character Engine research and future AI economics only; no implementation of these systems.
-- [ ] PR 1: verify:full, current-head GitHub Actions, Vercel Preview; open reviewable PR and wait for owner editorial review/Merge.
+- [x] PR 1: local verify:full passed (152 unit/PostgreSQL tests, 14 browser tests); publish implementation 72ce436 and open GitHub PR #5 after interrupted session.
+- [ ] PR 1: owner editorial review/Merge of PR #5 after successful current-head GitHub Actions and Vercel Preview (final evidence linked in PR/final report).
 - [ ] PR 2 after PR 1 merge: separate site/Studio shells; server Production gate; Wizard, PhotoSession and opt-in local draft.
 - [ ] PR 3 after PR 2 merge: page map, inspector, field overrides, 50-command Undo/Redo, confirmed rebuild and stale-result protection.
 - [ ] PR 4 after PR 3 merge: 14-position Reader, paper-turn CSS animation, reduced motion, keyboard/swipes/thumbnails, personalized cover and shared dedication; separate explicit Unslop audit.
