@@ -6,6 +6,9 @@
 
 ## Progress
 
+- PR #5 owner requested another editorial iteration in feat/studio-domain. Implemented typed fragments with name/gender/cast conditions; removed append-only personalization. Each age band has its own compact version. Shared scenes, heroIds and artBrief actor mappings are synchronized.
+- Dedication date now accepts empty/year/full valid date. All twelve story cases regenerated; before/after examples in docs/editorial/studio-revision-1.md. Full verify:full passed: lint/typecheck, 181 unit/PostgreSQL tests (78 Studio), build, 12 client artifacts without sensitive matches and 14 desktop/mobile browser regressions. Current-head remote CI/Preview required for handoff; exact results/SHA linked in PR #5 and final report. Previous counts/results below refer to the earlier revision.
+
 - Verified PR #4 merged at 96147e7; post-merge CI 52180939660 SUCCESS. Local main fast-forwarded, working branch feat/studio-domain.
 - Owner authorized PR 1 only in the sequential delivery process. Workstream activated; no Studio UI, hosted modifications or AI calls.
 - Implemented: centralized layout, strict Zod contracts, pure book build/validation/spread resolution, Template/Mock providers, two original shared Ukrainian stories and 27 replaceable technical SVGs. No dependency/version changes.
@@ -16,4 +19,4 @@
 
 ## NEXT STEP
 
-Owner reviews PR #5 and its twelve editorial cases after current-head checks; do not begin PR 2 before owner Merge.
+Owner repeats editorial review of PR #5 and its updated twelve cases after current-head checks; do not merge or begin PR 2 without owner instruction.

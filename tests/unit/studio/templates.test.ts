@@ -22,7 +22,7 @@ describe('original editorial templates', () => {
     expect(await new TemplateProvider().compose(input, signal())).toEqual(plan);
   });
   it('materializes all twelve complete texts as a reviewable editorial baseline, not owner sign-off', async () => {
-    const sections = ['# Studio editorial baseline\n\nOriginal technical-demo prose. Owner editorial review is pending. Twelve layout/cast/age combinations; changes require explicit snapshot update and editorial review.\n'];
+    const sections = ['# Studio editorial baseline\n\nEditorial revision 1: integrated typed fragments, shared scenes and age-specific compact variants. Owner editorial review is pending. Twelve layout/cast/age combinations; changes require explicit snapshot update and editorial review.\n'];
     for (const { template, count, age } of cases) {
       const plan = await new TemplateProvider().compose(brief(count, age, template), signal());
       sections.push(`## ${plan.title} / ${count} / ${age < 5 ? '3-4' : '5-8'}\n\n${plan.intro.text}\n`);

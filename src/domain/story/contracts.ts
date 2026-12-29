@@ -19,7 +19,9 @@ const heroes = z.array(heroSchema).min(1).max(CAST_ROLES.length).superRefine((ca
 });
 export const dedicationSchema = z.object({
   recipient: z.string().trim().max(100).default(''), wish: z.string().trim().max(320).default(''),
-  author: z.string().trim().max(100).default(''), date: z.union([z.iso.date(), z.literal('')]).default(''),
+  author: z.string().trim().max(100).default(''),
+  date: z.union([z.literal(''), z.string().regex(/^[0-9]{4}$/), z.iso.date()])
+    .refine((value) => !value.startsWith('0000'), 'INVALID_CALENDAR_YEAR').default(''),
 }).strict();
 const sharedBrief = {
   locale: z.literal('uk'), heroes, layoutId: z.literal(SQUARE_24.id),
