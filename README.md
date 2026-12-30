@@ -76,6 +76,7 @@ CLI зафіксовано в devDependencies. Каталог міграцій �
 - [Backlog середовищ і процес розробки](docs/product/backlog.md)
 - [Інвентар матеріалів Story Engine](docs/product/story-engine-inventory.md)
 - [Локальна перевірка перед merge](docs/development/testing.md)
+- [Software Factory v0.1 — ролі, незалежний QA/Review та робота у VS Code](docs/development/software-factory/README.md)
 - [Стабілізація та план релізних тегів](docs/development/stabilization-release.md)
 - [База та доступи](docs/architecture/database.md)
 - [Приватність](docs/security/privacy.md)
