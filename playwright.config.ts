@@ -8,13 +8,19 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: 'http://127.0.0.1:3100', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium' } },
+    { name: 'desktop', testIgnore: '**/studio-production.spec.ts', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile', testIgnore: '**/studio-production.spec.ts', use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium' } },
+    { name: 'production-guard', testMatch: '**/studio-production.spec.ts', use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:3101' } },
   ],
-  webServer: {
+  webServer: [{
     command: 'npm run start -- --hostname 127.0.0.1 --port 3100',
     url: 'http://127.0.0.1:3100', reuseExistingServer: false,
     timeout: 120_000, env: { REQUESTS_ENABLED: 'false', APP_ENV: 'preview',
       SUPABASE_SECRET_KEY: '', SUPABASE_URL: '', RATE_LIMIT_SECRET: '', FORMSPREE_ENDPOINT: '' },
-  },
+  }, {
+    command: 'npm run start -- --hostname 127.0.0.1 --port 3101',
+    url: 'http://127.0.0.1:3101', reuseExistingServer: false, timeout: 120_000,
+    env: { REQUESTS_ENABLED: 'false', APP_ENV: 'preview', VERCEL: '1', VERCEL_ENV: 'production',
+      SUPABASE_SECRET_KEY: '', SUPABASE_URL: '', RATE_LIMIT_SECRET: '', FORMSPREE_ENDPOINT: '' },
+  }],
 });

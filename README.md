@@ -4,7 +4,7 @@
 
 ## Реалізовано
 
-Studio v0.6.0: погоджено реалізацію чотирма послідовними PR. Поточний PR додає лише контракти Story Engine, два оригінальні шаблони, Mock/Template Provider та технічні SVG; маршруту `/studio` ще немає. [Архітектура й межі](docs/architecture/studio-story-engine.md) · [редакторський baseline 12 варіантів](tests/fixtures/studio/editorial-review.md) · [майбутній Character Engine](docs/architecture/future-character-engine.md). Версія пакета поки 0.5.1; hosted-середовища не змінювалися.
+Studio v0.6.0: PR №5 зі Story Engine merged, демо-тексти погоджені. Наступний етап додає `/studio` локально та у Preview: три кроки майстра, фото лише в пам’яті, opt-in чернетку й тимчасовий результат. На Production маршрут повертає 404. Мапа/редактор/читач — наступні PR. [Wizard і чернетка](docs/architecture/studio-wizard-draft.md) · [Story Engine](docs/architecture/studio-story-engine.md) · [12 варіантів](tests/fixtures/studio/editorial-review.md) · [майбутній Character Engine](docs/architecture/future-character-engine.md). Версія пакета поки 0.5.1; hosted settings не змінювалися.
 
 - Next.js App Router, React, TypeScript strict, Tailwind, React Hook Form і Zod.
 - Погоджений тимчасовий мінімальний лендінг: коротка пропозиція, умовна обкладинка, три кроки, форма, приватність і контакти. Остаточний брендований дизайн відкладено; непідтверджених цін немає.
@@ -14,7 +14,7 @@ Studio v0.6.0: погоджено реалізацію чотирма послі
 - SQL-міграції, явні GRANT, RLS deny-політики для браузерних ролей і server-only аудит доступів.
 - v0.5.1: provider accepted / confirmed failure / unknown outcome, структурована діагностика без персональних даних і без автоматичного retry. Четверту SQL-міграцію погоджено й застосовано до DEV 2026-12-27; історія 4/4, доступи Development/Preview 8/8, Security Advisor без WARN/ERROR. Public intake вимкнений. [Звіт міграції](docs/development/notification-migration-verification.md).
 
-Мінімальний стек: Next.js, Vercel, Supabase, GitHub. Без VPS, Python backend, Redis, платного CI та AI API. Кожна функція — окрема гілка й перевірений PR у main; Story Engine почнеться з Mock Provider після стабілізації.
+Мінімальний стек: Next.js, Vercel, Supabase, GitHub. Без VPS, Python backend, Redis, платного CI та AI API. Кожна функція — окрема гілка й перевірений PR у main; Story Engine використовує локальні Template/Mock Provider без платних API.
 
 Vercel `yours-in-story/yours-in-story-dev`, Supabase DEV `uqdrvwcthcksoplqmdji` (eu-central-1). PR №3 відновив автоматичні Production deployments із main; Ready deployment відповідає релізному SHA. Старий Production `4137684` збережено. GitHub Pages — legacy, не основний хостинг. Окремої Production Supabase ще немає; повне розділення середовищ — [Backlog / Deferred](docs/product/backlog.md).
 

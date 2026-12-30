@@ -1,5 +1,13 @@
 # Backlog
 
+## Editorial follow-up — non-blocking for Studio PR 2
+
+Status: Deferred editorial pass. Current PR #5 templates approved for the demo.
+
+- More natural dialogue punctuation and unambiguous speaker attribution.
+- More emotional endings and balance of contributions across multiple heroes.
+- Future modes: “Main hero and friends” and “Shared adventure”. These modes are not part of current Wizard/domain contracts and require separate product approval.
+
 ## Development / Staging / Production Environment Separation
 
 Status: **Backlog / Deferred** by owner decision.
