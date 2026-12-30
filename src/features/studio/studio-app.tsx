@@ -44,6 +44,7 @@ function StudioWizard({ boot }: { boot: Boot }) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const session = useRef<PhotoSession | null>(null);
+  const photoSelections = useRef(new Map<string, symbol>());
   const operation = useRef<{ id: number; controller?: AbortController }>({ id: 0 });
   const heading = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(true);
@@ -54,12 +55,13 @@ function StudioWizard({ boot }: { boot: Boot }) {
   useEffect(() => {
     mounted.current = true;
     const photoSession = new PhotoSession(URL, decodePhoto); session.current = photoSession;
-    const exit = () => { photoSession.clear(); setPhotos({}); setApprovals({}); setPhotoPending({}); };
+    const selections = photoSelections.current;
+    const exit = () => { selections.clear(); photoSession.clear(); setPhotos({}); setApprovals({}); setPhotoPending({}); };
     window.addEventListener('pagehide', exit);
-    return () => { mounted.current = false; operation.current.controller?.abort(); photoSession.clear(); window.removeEventListener('pagehide', exit); };
+    return () => { mounted.current = false; operation.current.controller?.abort(); selections.clear(); photoSession.clear(); window.removeEventListener('pagehide', exit); };
   }, []);
   const resetPhotos = useCallback(() => {
-    session.current?.clear(); setPhotos({}); setPhotoErrors({}); setApprovals({}); setPhotoPending({});
+    photoSelections.current.clear(); session.current?.clear(); setPhotos({}); setPhotoErrors({}); setApprovals({}); setPhotoPending({});
   }, []);
   const restore = useCallback((saved: DraftV1) => {
     stop(); resetPhotos(); form.reset(saved.brief); setBook(saved.book); setStep(saved.step); setStatus('');
@@ -87,7 +89,7 @@ function StudioWizard({ boot }: { boot: Boot }) {
   }
   function resize(count: number) {
     const current = form.getValues().heroes;
-    for (const hero of current.slice(count)) session.current?.remove(hero.id);
+    for (const hero of current.slice(count)) { photoSelections.current.delete(hero.id); session.current?.remove(hero.id); }
     const next = current.slice(0, count);
     while (next.length < count) next.push(newHero(next.length));
     form.setValue('heroes', next, { shouldDirty: true });
@@ -99,22 +101,24 @@ function StudioWizard({ boot }: { boot: Boot }) {
   }
   async function upload(heroId: string, input: HTMLInputElement) {
     const file = input.files?.[0]; if (!file || !session.current) return;
+    const selection = Symbol(); photoSelections.current.set(heroId, selection);
+    const isCurrent = () => mounted.current && photoSelections.current.get(heroId) === selection;
     setApprovals((old) => ({ ...old, [heroId]: false }));
     setPhotoPending((old) => ({ ...old, [heroId]: true }));
     try {
       const url = await session.current.select(heroId, file);
-      if (!mounted.current || !form.getValues().heroes.some((hero) => hero.id === heroId)) return;
+      if (!isCurrent()) return;
       setPhotos((old) => ({ ...old, [heroId]: url })); setPhotoErrors((old) => ({ ...old, [heroId]: '' }));
       setApprovals((old) => ({ ...old, [heroId]: false }));
     } catch (error) {
-      if (!mounted.current) return;
+      if (!isCurrent()) return;
       const code = error instanceof Error ? error.message : 'PHOTO_DECODE';
       if (code !== 'PHOTO_CHANGED') setPhotoErrors((old) => ({ ...old, [heroId]: copy.photoErrors[code] ?? copy.photoErrors.PHOTO_DECODE }));
       input.value = '';
-    } finally { if (mounted.current) setPhotoPending((old) => ({ ...old, [heroId]: session.current?.isPending(heroId) ?? false })); }
+    } finally { if (isCurrent()) setPhotoPending((old) => ({ ...old, [heroId]: session.current?.isPending(heroId) ?? false })); }
   }
   function clearPhoto(id: string) {
-    session.current?.remove(id); setPhotos((old) => ({ ...old, [id]: '' }));
+    photoSelections.current.delete(id); session.current?.remove(id); setPhotos((old) => ({ ...old, [id]: '' }));
     setPhotoErrors((old) => ({ ...old, [id]: '' })); setApprovals((old) => ({ ...old, [id]: false }));
     setPhotoPending((old) => ({ ...old, [id]: false }));
     const input = document.getElementById(`photo-${id}`) as HTMLInputElement | null; if (input) input.value = '';
@@ -145,7 +149,7 @@ function StudioWizard({ boot }: { boot: Boot }) {
   const errorId = (key: FieldPath<DraftInput>) => `studio-error-${key.replaceAll('.', '-')}`;
   const err = (key: FieldPath<DraftInput>) => errorFor(key) ? <span id={errorId(key)} className={styles.error} role="alert">{errorFor(key)}</span> : null;
   const photoFailed = Object.values(photoErrors).some(Boolean) || Object.values(photoPending).some(Boolean);
-  const resultAsset = book ? getSampleAsset(book.plan.coverAssetId) : getSampleAsset(values.mode === 'creative' ? 'creative-sample' : values.templateId === 'big-machines' ? 'machines-cover' : 'farm-cover');
+  const resultAsset = book && step === 3 ? getSampleAsset(book.plan.coverAssetId) : getSampleAsset(values.mode === 'creative' ? 'creative-sample' : values.templateId === 'big-machines' ? 'machines-cover' : 'farm-cover');
   const coverHeroes = step === 3 && book ? book.composedBrief.heroes : values.heroes;
   const cover = <figure className={styles.shelf}><div className={styles.cover}>
     <Image src={resultAsset.src} alt={resultAsset.alt} width={300} height={300} unoptimized />
@@ -225,7 +229,7 @@ function StudioWizard({ boot }: { boot: Boot }) {
         {['ready', 'conflict'].includes(draft.problem) && <button type="button" disabled={busy} onClick={() => void draft.load()}>{draft.problem === 'conflict' ? copy.loadOther : copy.restore}</button>}
         {draft.problem === 'conflict' && <button type="button" disabled={busy} onClick={() => void draft.overwrite()}>{copy.overwrite}</button>}
       </div>}
-      <button type="button" className={styles.quiet} disabled={busy} onClick={() => void draft.remove()}>{copy.removeDraft}</button>
+      <button type="button" className={styles.quiet} disabled={draft.problem === 'deleting'} onClick={() => void draft.remove()}>{copy.removeDraft}</button>
     </footer>
   </>;
 }

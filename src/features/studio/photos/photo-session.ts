@@ -14,11 +14,12 @@ export class PhotoSession {
   private pending = new Map<string, string>();
   constructor(private readonly api: UrlApi, private readonly decode: (url: string) => Promise<void>) {}
   async select(heroId: string, file: File): Promise<string> {
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('PHOTO_TYPE');
-    if (!file.size || file.size > 10 * 1024 * 1024) throw new Error('PHOTO_SIZE');
     const version = (this.versions.get(heroId) ?? 0) + 1;
     this.versions.set(heroId, version);
     for (const [pendingUrl, id] of this.pending) if (id === heroId) { this.api.revokeObjectURL(pendingUrl); this.pending.delete(pendingUrl); }
+    // Even an invalid new choice supersedes an older decode for this hero.
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('PHOTO_TYPE');
+    if (!file.size || file.size > 10 * 1024 * 1024) throw new Error('PHOTO_SIZE');
     const url = this.api.createObjectURL(file);
     this.pending.set(url, heroId);
     try { await this.decode(url); }

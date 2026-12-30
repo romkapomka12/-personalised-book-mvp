@@ -1,0 +1,22 @@
+# PR #6 technical corrections — task revision 1
+
+Owner request: fix the three independent review findings on the existing `feat/studio-wizard-draft` branch/PR #6. Product Owner approved the main user flow. Baseline: `c7dde7e06369e6b32e3c9b713fc54c948b76754b`; main remains `2d33ef0`. Correction round: 1 for this review packet.
+
+Scope: PhotoSession/UI async ownership, explicit draft deletion/volatile cleanup, cover preview versus composed snapshot, corresponding tests and documentation. No architecture/design/dependency/hosted/CI/DB changes or next functional stage. Risk boundary: privacy-sensitive local photo/state persistence; synthetic local tests only, no uploaded child data or new external side effects.
+
+Software Factory v0.1 reference: PR #7 at `eb5d0ca4cd426d01255ddbe2cfb9ea4f5574a8d2`, still open/unmerged. Apply bounded scope, explicit acceptance, one writer, regression evidence and exact-head CI/Preview. The multi-role pilot activates only after owner Merge of both PRs and separate Workspace approval. This correction is not an independent QA/Reviewer run; owner-provided findings are the independent input. No roles/configuration are installed or copied from PR #7.
+
+## Acceptance scenarios frozen before corrections
+
+1. Pending valid photo A is invalidated before type/size validation of B. Resolve A after invalid-type B or invalid-size B: B's error survives, no A portrait, all A URLs revoked. Resolve A after valid B: B photo/file selection/acknowledgment remain current. Removing a hero or clearing the session invalidates pending A and releases its URL.
+2. Confirm deletion with unavailable storage, throwing removeItem, or another tab's changed record: immediately reset form/book/photos/acknowledgments/pending composition and photo operations. Keep other tab's saved copy; accurately distinguish current-tab cleanup from persisted-copy removal/failure. No delayed save/pagehide resurrects a deleted or cleared record. Existing explicit successful deletion remains covered.
+3. A settings cover uses current mode/template, including Farm → Start → Creative, Creative → Start → Template and template changes after a previous composition. The result uses the composed book snapshot even when pending form data differ. Preview changes alone preserve the previous book/plan and never compose it again.
+4. Keep all existing tests. Add focused unit tests for photo races and repository deletion failures, plus browser regressions for observable UI state and cleanup. Run verify:full and current-head GitHub Actions; verify protected Preview on the same SHA with intake still 503 and Production Studio denied by existing checks.
+
+## Evidence
+
+- Confirmed all three findings against baseline code. Before the fix, new pending-A/invalid-B type and size unit cases failed because A remained pending. After the fix, all 18 focused photo/repository cases pass.
+- Corrected PhotoSession invalidation order and added UI per-selection ownership checks for success/catch/finally/input cleanup; cleanup/removal invalidates ownership. Confirmed deletion resets volatile state before storage removal, disables saving and discards older async storage outcomes; the delete action can cancel a composing Mock. Settings art no longer comes from the previous book.
+- Local `npm run verify:full` SUCCESS: lint, typecheck, 209 unit/PostgreSQL tests, production build, 14 client artifacts with zero sensitive matches, 49 browser tests. No historical tests removed or weakened. New 9 browser scenarios run in both desktop/mobile projects (18 added executions): 4 photo races/removal, 3 storage deletion failures/conflict, pending composition deletion, settings/result cover consistency. Six additional unit cases cover photo races/removal and inaccessible/throwing repository removal.
+- Final candidate SHA, current-head remote CI and protected Preview receipts are recorded in PR #6 before owner handoff. Existing protected access only; no share-link generation, changed protection, real application submission, email or actual child's photo.
+- Residual limits: inaccessible saved copies cannot be guaranteed erased; cross-tab detection is not atomic locking. Browser race tests control decode completion order with synthetic files; existing tests also exercise actual browser image decoding. No independent QA/Reviewer CLEAR is claimed by these Developer results. Owner retains repeat technical review and Merge.

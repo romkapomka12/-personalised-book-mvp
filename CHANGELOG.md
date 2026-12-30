@@ -2,6 +2,8 @@
 
 ## Studio v0.6.0 — in development, PR 2
 
+- PR #6 technical corrections: invalidate older photo decodes even for invalid replacements and guard stale UI effects; always clear volatile tab data on confirmed deletion while truthfully preserving/reporting an inaccessible or cross-tab-changed saved copy; separate current settings cover from composed result snapshot. Add six unit cases and nine desktop/mobile regression scenarios; no architecture/design/hosted/dependency changes.
+
 - PR 2 (Shells, Wizard & Local Draft): independent/scoped shells, runtime Production-denied /studio, three Wizard steps, visual demo styles/acknowledgments, volatile decoded PhotoSession and opt-in bounded DraftV1 with restore/delete/conflict handling. Integrate existing providers with cancellation and metadata-only plan reuse; temporary result only. No editor/Reader, new dependencies, API/Supabase/hosted setting changes.
 
 - PR #5 editorial revision: typed name/gender/cast fragments replace appended hero actions, with shared scenes and synchronized illustration participants. Same-age compact text preserves long names/cast; dedication accepts empty, year or full calendar date. Twelve original editorial cases and before/after review updated; no template engine, UI or new dependencies.

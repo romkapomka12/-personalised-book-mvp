@@ -6,6 +6,10 @@
 
 ## Progress
 
+- Current task: owner approved main functional flow and requested PR #6 technical corrections. Baseline c7dde7e, clean feat/studio-wizard-draft, PR #6 open/unmerged. PR #7 Software Factory docs reviewed read-only at eb5d0ca; pilot not active. Acceptance/scope recorded in pr6-review-corrections.md before edits; no new PR or next-stage implementation.
+- Review corrections implemented and locally verified: invalidate pending photo before MIME/size validation plus UI selection identity guards; confirmed deletion resets tab/book/photos/approvals and cancels pending operations even when disk removal fails/conflicts; settings cover follows current mode/template, result follows composed snapshot. No redesign, dependencies or hosted changes.
+- Corrected candidate verify:full SUCCESS: 209 unit/PostgreSQL tests, 49 browser tests, lint/typecheck/build and 14 client artifacts with zero sensitive matches. Both viewports cover review regressions. Final candidate SHA and current-head remote CI/Preview evidence belong to PR #6 before owner handoff; earlier implementation evidence below is historical and must not substitute for the corrected head. See pr6-review-corrections.md and docs/development/studio-pr2-verification.md.
+
 - Current PR 2: owner merged PR #5 at 2d33ef010d8748ae5a3a5daf9f2e58f928120332; merge and main CI 52614288337 SUCCESS independently verified. Demo editorial content accepted. Local main fast-forwarded, new branch feat/studio-wizard-draft.
 - Implemented separate shells/scoped landing CSS, dynamic /studio with server environment check, three Wizard steps, visual demo styles/approvals, volatile photos, opt-in text-only DraftV1, restore/delete and cross-tab conflict handling, Story Engine integration and temporary result. No editor/map/Reader, hosted changes or AI.
 - PR 2 local verify:full SUCCESS on 2026-12-30: lint, typecheck, 203 unit/PostgreSQL tests (100 Studio), production build, 14 client artifacts with zero sensitive matches and 31 browser tests (desktop/mobile and runtime Production gate). Studio remains dynamic; the Preview-built artifact returns /studio 404 under Production and API 503.
@@ -25,4 +29,4 @@
 
 ## NEXT STEP
 
-Owner performs functional and visual review of PR #6 using its verified final-head Preview; do not begin PR 3 before separate approval and Merge.
+Owner repeats technical review of the corrected PR #6 using its current-head CI/Preview evidence; no Merge or PR 3 work by agent.

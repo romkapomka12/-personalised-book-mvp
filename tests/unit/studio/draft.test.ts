@@ -45,6 +45,17 @@ describe('text-only draft contract', () => {
   });
 });
 describe('local repository failure and conflict boundaries', () => {
+  it('reports unavailable removal and never claims inaccessible data was deleted', async () => {
+    const repo = new LocalDraftRepository(() => { throw new Error('blocked'); });
+    expect(await repo.load()).toEqual({ kind: 'unavailable' });
+    expect(await repo.remove()).toBe('unavailable');
+  });
+  it('preserves the saved copy when removeItem throws', async () => {
+    const { data, store } = setup();
+    const repo = new LocalDraftRepository(() => ({ ...store, removeItem: () => { throw new Error('remove blocked'); } }));
+    await repo.load(); await repo.save(draft()); const before = data.get(DRAFT_KEY);
+    expect(await repo.remove()).toBe('unavailable'); expect(data.get(DRAFT_KEY)).toBe(before);
+  });
   it('writes only after explicit save, validates and deletes its own key only', async () => {
     const { repo, data } = setup(); data.set('unrelated', 'keep');
     expect(await repo.load()).toEqual({ kind: 'empty' }); expect(data.size).toBe(1);

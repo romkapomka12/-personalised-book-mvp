@@ -20,7 +20,9 @@ Owner approved implementation on 2026-12-28. Four sequential PRs; owner merges e
 - [x] PR 2 implementation: isolated shells, runtime Production 404 gate, three Wizard steps, visual styles/demo approvals, PhotoSession, DraftV1/repository, restore/delete/conflict handling and temporary result; no Workspace/Reader.
 - [x] PR 2: local verify:full SUCCESS (203 unit/PostgreSQL, 31 browser, lint/typecheck/build, 14 clean client artifacts); desktop/mobile inspection and three review captures.
 - [x] PR 2: open PR #6; implementation f0c9771 passed remote Actions 52686708541 and exact-SHA protected Preview/browser/privacy smoke checks. Final documentation-checkpoint head must also pass; evidence recorded in PR #6 before handoff.
-- [ ] Owner functional/visual review and Merge of PR #6; no PR 3 work before separate approval.
+- [x] Owner accepted the main functional flow of PR #6; independent technical review requested three scoped corrections.
+- [x] PR #6 review corrections: stale photo ownership, unconditional volatile deletion cleanup, settings/snapshot cover consistency; 209 unit/PostgreSQL and 49 browser tests, lint/typecheck/build and client audit pass in verify:full. Exact-head CI/Preview receipts tracked in PR #6 before handoff. See pr6-review-corrections.md.
+- [ ] Owner repeat technical review and Merge of PR #6; no PR 3 work before separate approval.
 - [ ] PR 3 after PR 2 merge: page map, inspector, field overrides, 50-command Undo/Redo, confirmed rebuild and stale-result protection.
 - [ ] PR 4 after PR 3 merge: 14-position Reader, paper-turn CSS animation, reduced motion, keyboard/swipes/thumbnails, personalized cover and shared dedication; separate explicit Unslop audit.
 
