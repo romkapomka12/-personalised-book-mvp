@@ -9,7 +9,8 @@
 - Current PR 2: owner merged PR #5 at 2d33ef010d8748ae5a3a5daf9f2e58f928120332; merge and main CI 52614288337 SUCCESS independently verified. Demo editorial content accepted. Local main fast-forwarded, new branch feat/studio-wizard-draft.
 - Implemented separate shells/scoped landing CSS, dynamic /studio with server environment check, three Wizard steps, visual demo styles/approvals, volatile photos, opt-in text-only DraftV1, restore/delete and cross-tab conflict handling, Story Engine integration and temporary result. No editor/map/Reader, hosted changes or AI.
 - PR 2 local verify:full SUCCESS on 2026-12-30: lint, typecheck, 203 unit/PostgreSQL tests (100 Studio), production build, 14 client artifacts with zero sensitive matches and 31 browser tests (desktop/mobile and runtime Production gate). Studio remains dynamic; the Preview-built artifact returns /studio 404 under Production and API 503.
-- Desktop 1440 px and mobile 390 px inspected; three synthetic-only captures in docs/design/studio-pr2/. No mobile horizontal overflow. Remaining publication steps: separate PR, current-head Actions and protected Preview verification. Owner functional/visual review remains pending. Earlier results below refer to PR 1.
+- PR 2 published as PR #6: https://github.com/romkapomka12/-personalised-book-mvp/pull/6 . Implementation f0c9771 passed remote Application checks 52686708541 and exact-SHA protected Preview smoke verification: home/privacy/Studio 200, noindex, API 503, synthetic browser composition with no user input in HTTP; 11 client scripts without sensitive matches. See docs/development/studio-pr2-verification.md. Final documentation-checkpoint SHA/CI/Preview evidence is tracked in PR #6 before owner handoff.
+- Desktop 1440 px and mobile 390 px inspected; three synthetic-only captures in docs/design/studio-pr2/. No mobile horizontal overflow. Owner functional/visual review remains pending; no PR 3/4 work or Merge. Earlier results below refer to PR 1.
 
 - PR #5 owner requested another editorial iteration in feat/studio-domain. Implemented typed fragments with name/gender/cast conditions; removed append-only personalization. Each age band has its own compact version. Shared scenes, heroIds and artBrief actor mappings are synchronized.
 - Dedication date now accepts empty/year/full valid date. All twelve story cases regenerated; before/after examples in docs/editorial/studio-revision-1.md. Full verify:full passed: lint/typecheck, 181 unit/PostgreSQL tests (78 Studio), build, 12 client artifacts without sensitive matches and 14 desktop/mobile browser regressions. Current-head remote CI/Preview required for handoff; exact results/SHA linked in PR #5 and final report. Previous counts/results below refer to the earlier revision.
@@ -24,4 +25,4 @@
 
 ## NEXT STEP
 
-Publish PR 2 from feat/studio-wizard-draft and verify current-head Actions/Preview before handing it to the owner.
+Owner performs functional and visual review of PR #6 using its verified final-head Preview; do not begin PR 3 before separate approval and Merge.

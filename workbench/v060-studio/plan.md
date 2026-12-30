@@ -19,7 +19,8 @@ Owner approved implementation on 2026-12-28. Four sequential PRs; owner merges e
 - [x] PR 2: fast-forward main to 2d33ef0 and create feat/studio-wizard-draft; preserve Workbench Protocol.
 - [x] PR 2 implementation: isolated shells, runtime Production 404 gate, three Wizard steps, visual styles/demo approvals, PhotoSession, DraftV1/repository, restore/delete/conflict handling and temporary result; no Workspace/Reader.
 - [x] PR 2: local verify:full SUCCESS (203 unit/PostgreSQL, 31 browser, lint/typecheck/build, 14 clean client artifacts); desktop/mobile inspection and three review captures.
-- [ ] PR 2: open separate PR, verify final-head Actions and Preview, then stop for owner functional/visual review.
+- [x] PR 2: open PR #6; implementation f0c9771 passed remote Actions 52686708541 and exact-SHA protected Preview/browser/privacy smoke checks. Final documentation-checkpoint head must also pass; evidence recorded in PR #6 before handoff.
+- [ ] Owner functional/visual review and Merge of PR #6; no PR 3 work before separate approval.
 - [ ] PR 3 after PR 2 merge: page map, inspector, field overrides, 50-command Undo/Redo, confirmed rebuild and stale-result protection.
 - [ ] PR 4 after PR 3 merge: 14-position Reader, paper-turn CSS animation, reduced motion, keyboard/swipes/thumbnails, personalized cover and shared dedication; separate explicit Unslop audit.
 
