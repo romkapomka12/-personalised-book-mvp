@@ -1,5 +1,7 @@
 # Локальні перевірки перед merge
 
+Studio PR 2: Playwright запускає два локальні сервери одного build: Preview на 3100 і Production-guard на 3101 (VERCEL_ENV=production перекриває APP_ENV=preview). Обидва порти мають бути вільні. Production-перевірка не звертається до hosted-сайту: `/studio` має повертати 404. Додані browser-сценарії Wizard, opt-in чернетки, фото лише в пам’яті, storage failures/conflicts і мобільного інтерфейсу. Розширення тестів не змінює GitHub Actions workflow.
+
 Node 24 LTS, npm; на цьому Windows-комп’ютері спочатку `. ./scripts/use-node.ps1`. Після отримання гілки — `npm ci`.
 
 ```powershell

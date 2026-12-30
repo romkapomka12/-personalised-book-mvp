@@ -16,10 +16,10 @@ try {
   if (Number(process.versions.node.split('.')[0]) !== 24) throw new Error('Use Node 24 LTS (Windows: . ./scripts/use-node.ps1).');
   if (full || browserOnly) {
     if (!existsSync(chromium.executablePath())) throw new Error('Chromium missing. Run: npx playwright install chromium');
-    await new Promise((resolve, reject) => {
+    for (const port of [3100, 3101]) await new Promise((resolve, reject) => {
       const server = createServer();
-      server.once('error', () => reject(new Error('Local port 3100 is busy. Stop that server before browser verification.')));
-      server.listen(3100, '127.0.0.1', () => server.close(resolve));
+      server.once('error', () => reject(new Error(`Local port ${port} is busy. Stop that server before browser verification.`)));
+      server.listen(port, '127.0.0.1', () => server.close(resolve));
     });
     if (browserOnly && !existsSync('.next/BUILD_ID')) throw new Error('Run npm run verify first to create the production build.');
   }

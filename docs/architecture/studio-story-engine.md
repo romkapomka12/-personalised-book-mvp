@@ -1,5 +1,7 @@
 # Studio Story Engine — v0.6.0
 
+Update after owner Merge PR #5: domain and demo editorial content accepted. [PR 2 Wizard/local draft](studio-wizard-draft.md) introduces the route with a runtime Production gate; the PR 1 boundary/history below remains as context.
+
 ## Delivery boundary
 
 Owner approved implementation on 2026-12-28 after PR #4 merged at `96147e7fb48dbdc1cfbc219652fa9753c26a8106`; main CI 52180939660 passed. Active checklist: [v060-studio](../../workbench/v060-studio/plan.md).
