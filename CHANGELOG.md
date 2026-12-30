@@ -1,6 +1,8 @@
 # Changelog
 
-## Studio v0.6.0 — in development, PR 1
+## Studio v0.6.0 — in development, PR 2
+
+- PR 2 (Shells, Wizard & Local Draft): independent/scoped shells, runtime Production-denied /studio, three Wizard steps, visual demo styles/acknowledgments, volatile decoded PhotoSession and opt-in bounded DraftV1 with restore/delete/conflict handling. Integrate existing providers with cancellation and metadata-only plan reuse; temporary result only. No editor/Reader, new dependencies, API/Supabase/hosted setting changes.
 
 - PR #5 editorial revision: typed name/gender/cast fragments replace appended hero actions, with shared scenes and synchronized illustration participants. Same-age compact text preserves long names/cast; dedication accepts empty, year or full calendar date. Twelve original editorial cases and before/after review updated; no template engine, UI or new dependencies.
 
